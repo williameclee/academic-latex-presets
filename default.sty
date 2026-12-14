@@ -1,21 +1,19 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{default}[2024/02/20]
 
-
 %% Document information
 \RequirePackage{ifthen, etoolbox, xstring, listofitems}
 
 \input{documentinformation.def}
 
-
 %% Geometry
 \RequirePackage{geometry, setspace, titlesec}
 \input{layout.def}
 \if@document@margin
-	\RequirePackage{marginnote, todonotes}
-	\newcommand{\margin}[1]{%
-		\todo[size=\footnotesize, noline, color=white, backgroundcolor=white, bordercolor=white]{\sffamily #1}%
-	}
+\RequirePackage{marginnote, todonotes}
+\newcommand{\margin}[1]{%
+    \todo[size=\footnotesize, noline, color=white, backgroundcolor=white, bordercolor=white]{\sffamily #1}%
+}
 \else
 \fi
 \AtBeginDocument{\sloppy}
@@ -34,6 +32,10 @@
 \RequirePackage{multicol, multirow, array, tabularx, longtable, makecell, arydshln, algorithm, algpseudocode}
 \setlength{\arrayrulewidth}{\@document@linewidth@thick}
 \BeforeBeginEnvironment{tabular}{\renewcommand{\arraystretch}{\@document@linestretch}}
+\newcommand{\PreserveBackslash}[1]{\let\temp=\\#1\let\\=\temp}
+\newcolumntype{C}[1]{>{\PreserveBackslash\centering}p{#1}}
+\newcolumntype{R}[1]{>{\PreserveBackslash\raggedleft}p{#1}}
+\newcolumntype{L}[1]{>{\PreserveBackslash\raggedright}p{#1}}
 
 %% Figure settings
 \RequirePackage{graphicx, pdfpages, wrapfig, mdframed}
@@ -51,7 +53,7 @@
 \setlist[enumerateI,1]{label= (\arabic*)}
 % \newlist{enumthm}{enumerate}{1}
 % \setlist[enumthm]{leftmargin=1\parindent, labelindent=*, itemindent=*, align=left,
-% 	font=\sffamily\color{\accentcolour}}
+%     font=\sffamily\color{\accentcolour}}
 \newlist{itemizeM}{itemize}{1}
 \setlist[itemizeM]{align=left, labelindent=0pt, labelwidth=*, labelsep=0.25\parindent}
 
@@ -91,14 +93,14 @@
 
 %% Subject-specific glossaries and variables
 \if@subjects@active
-	\RequirePackageWithOptions{subjects}
+\RequirePackageWithOptions{subjects}
 \fi
 
 %% Language settings
 \ifdefstring{\@document@language}{chinese}{
-	\input{languague-chinese.def}
+    \input{languague-chinese.def}
 }{
-	\RequirePackage[english]{babel}
+    \RequirePackage[british]{babel}
 }
 
 % Personal configurations

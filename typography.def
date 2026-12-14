@@ -1,63 +1,48 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesFile{typography.def}[2023/12/17]
+\ProvidesFile{typography.def}[2024/04/24]
 
 \RequirePackage{xstring, etoolbox}
 
-\RequirePackage[narrowiints, partialup]{kpfonts}
-\if@document@draft
-	\RequirePackage[scale=0.95]{FiraSans}
-	\RequirePackage[scale=0.85]{FiraMono}
-\else
-	\RequirePackage{fontspec}
-	\RequirePackage[narrowiints, partialup]{kpfonts}
-	\RequirePackage[scale=0.95]{FiraSans}
-	\setmonofont[Scale=0.9]{Fira Code}
-	\RequirePackage{xeCJK}
-	\setCJKmainfont{Source Han Serif TC}
-	\setCJKsansfont{Source Han Sans TC}
-	% \setmonofont{Fira Code}
-	\if@document@sansserif
-		% final, sans-serif
-		\RequirePackage{unicode-math}
-		\setmathfont{Fira Math}
-		\unimathsetup{mathrm=sym, mathbf=sym}
-	% \else
-	% 	\RequirePackage{unicode-math}
-	% 	\setmathfont{KpMath-Regular.otf}
-	% 	\unimathsetup{mathrm=sym, mathbf=sym}
-	\fi
-\fi
+\ifdefstring{\@document@fontfamily}{kp}{
+    % \RequirePackage[T1]{fontenc}
+    % \RequirePackage{unicode-math}
+    % \RequirePackage[narrowiints, partialup]{kpfonts}
+    \RequirePackage[narrowiints, partialup, noDcommand]{kpfonts-otf}
+    \RequirePackage[scale=0.95]{FiraSans}
+    \RequirePackage[scale=0.85]{FiraMono}
+}{}
+\ifdefstring{\@document@fontfamily}{fira}{
+    \RequirePackage[scale=0.95]{FiraSans}
+    \RequirePackage[scale=0.85]{FiraMono}
+    \RequirePackage{unicode-math}
+    \setmathfont{Fira Math}
+}{}
+\ifdefstring{\@document@fontfamily}{times}{
+    \usepackage[T1]{fontenc}
+    \usepackage{newtxtext,newtxmath}
+}{}
+\ifdefstring{\@document@fontfamily}{erewhon}{
+    \RequirePackage[scale=0.95]{FiraSans}
+    % \RequirePackage[scale=0.85]{FiraMono}
+    \RequirePackage{unicode-math}
+    \setmainfont{Erewhon Regular}
+    \setmathfont{Erewhon Math}
+    \setmathfont{STIXTwoMath-Regular.otf}[range={cal,bfcal}, Scale=MatchUppercase]
+    \setmonofont[Scale=0.85, Contextuals=Alternate]{Fira Code}
+}{}
+\ifdefstring{\@document@fontfamily}{libertinus}{
+    \RequirePackage{unicode-math}
+    \setmainfont{Libertinus Serif}
+    \setsansfont{Libertinus Sans}
+    \setmathfont{LibertinusMath-Regular.otf}
+    \setmathfont{STIXTwoMath-Regular.otf}[range={cal,bfcal}, Scale=MatchUppercase]
+    \setmonofont[Scale=0.85, Contextuals=Alternate]{Fira Code}
+}{}
 
 \if@document@sansserif
-	\renewcommand{\familydefault}{\sfdefault}
+\renewcommand{\familydefault}{\sfdefault}
 \else
-	\renewcommand{\familydefault}{\rmdefault}
+\renewcommand{\familydefault}{\rmdefault}
 \fi
 
-
-% \RequirePackage{newpxtext}
-% % \RequirePackage[narrowiints, partialup]{kpfonts}
-% \RequirePackage[scale=0.95]{FiraSans}
-
-
-% \if@document@draft
-% 	% \RequirePackage{newpxmath}
-% 	\RequirePackage[scale=0.85]{FiraMono}
-% \else
-% 	\RequirePackage{fontspec}
-% 	\setmonofont[Scale=0.9]{Fira Code}
-% 	\newfontfamily\textttsmbf{Fira Code Medium}
-% 	\if@document@sansserif
-% 		\RequirePackage{unicode-math}
-% 		\setmathfont{Fira Math}
-% 		\unimathsetup{mathrm=sym, mathbf=sym}
-% 	\else
-% 		\RequirePackage{newpxmath}
-% 	\fi
-% \fi
-
-% \RequirePackage[narrowiints, partialup]{kpfonts}
-
-% \if@document@sansserif
-% 	\renewcommand{\familydefault}{\sfdefault}
-% \fi
+% \RequirePackage{anyfontsize} % solving a warning

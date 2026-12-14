@@ -76,6 +76,6 @@
 
 \@document@geometry
 
-\if@document@draft
-	\geometry{showframe}
-\fi
+% \if@document@draft
+% 	\geometry{showframe}
+% \fi

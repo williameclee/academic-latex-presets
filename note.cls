@@ -4,6 +4,13 @@
 %% Declare options
 \input{options.def}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
+% \DeclareKeys
+% {
+%     level   .tl_set:N         = \l__mytheorem_level_tl
+%     ,level   .initial:n        = section
+% }
+
+% \ProcessKeyOptions
 \ProcessOptions\relax
 \LoadClassWithOptions{article}
 
@@ -23,6 +30,9 @@
 \numberwithin{table}{section}
 \numberwithin{figure}{section}
 
-
 \RequirePackage{sectsty}
 \setcounter{tocdepth}{2}
+
+% Header and footer settings
+\f@nch@setoffs
+\pagestyle{note@plain}

@@ -4,23 +4,23 @@
 \def\@document@colon{:\ }
 
 % title
-\let\title\undefined 
-\def\@info@title{Title} 
+\let\title\undefined
+\def\@info@title{Title}
 \def\@info@title@short{Title}
 \newcommand{\title}[2][]{\def\@info@title{#2}
-	\ifx\relax#1\relax 
-		\def\@info@title@short{#2} 
-	\else
-		\def\@info@title@short{#1}
-	\fi
+    \ifx\relax#1\relax
+    \def\@info@title@short{#2}
+    \else
+    \def\@info@title@short{#1}
+    \fi
 }
 
 % subtitle
 \let\subtitle\undefined
 \def\@info@subtitle@default{Subtitle}
-\def\@info@subtitle{\@info@subtitle@default}
+% \def\@info@subtitle{\@info@subtitle@default}
 \newcommand{\subtitle}[1]{
-	\def\@info@subtitle{#1}
+    \def\@info@subtitle{#1}
 }
 
 % author
@@ -30,12 +30,12 @@
 \def\@info@author@short{\@info@author@default}
 \def\@info@author@title{author}
 \newcommand{\author}[2][]{
-	\def\@info@author{#2} 
-	\ifx\relax#1\relax
-		\def\@info@author@short{#2}
-	\else
-		\def\@info@author@short{#1}
-	\fi
+    \def\@info@author{#2}
+    \ifx\relax#1\relax
+    \def\@info@author@short{#2}
+    \else
+    \def\@info@author@short{#1}
+    \fi
 }
 
 % email
@@ -43,14 +43,21 @@
 \let\@info@mail\undefined
 \def\@info@mail@title{email}
 \newcommand{\mail}[1]{
-	\def\@info@mail{#1}
+    \def\@info@mail{#1}
 }
 
 % additional information
-\let\information\undefined 
+\let\information\undefined
 \let\@info@additionalinfo\undefined
 \newcommand{\information}[1]{
-	\def\@info@additionalinfo{#1}
+    \def\@info@additionalinfo{#1}
+}
+
+% keywords
+\let\keywords\undefined
+\let\@info@keywords\undefined
+\newcommand{\keywords}[1]{
+    \def\@info@keywords{#1}
 }
 
 % update note
@@ -60,32 +67,31 @@
 \def\@info@updatenote{\@info@updatenote@default}
 \def\@info@updatenote@short{\@info@updatenote@default}
 \newcommand{\updatenote}[2][]{
-	\def\@info@updatenote{#2} 
-	\ifx\relax#1\relax
-        \def\@info@updatenote@short{#2}
-	\else
-		\def\@info@updatenote@short{#1}
-	\fi
+    \def\@info@updatenote{#2}
+    \ifx\relax#1\relax
+    \def\@info@updatenote@short{#2}
+    \else
+    \def\@info@updatenote@short{#1}
+    \fi
 }
 
 % institute
-\let\institute\undefined 
+\let\institute\undefined
 \let\@info@institute\undefined
 \def\@info@institute@title{school}
 \newcommand{\institute}[2][]{
-	\def\@info@institute{#2}
-	\ifx\relax#1\relax\else
-		\def\@info@institute@title{#1}
-	\fi
+    \def\@info@institute{#2}
+    \ifx\relax#1\relax\else
+    \def\@info@institute@title{#1}
+    \fi
 }
 
-
 % phone
-\let\phone\undefined
+\let\phonenumber\undefined
 \let\@info@phone\undefined
 \def\@info@phone@title{phone}
-\newcommand{\phone}[1]{
-	\def\@info@phone{#1}
+\newcommand{\phonenumber}[1]{
+    \def\@info@phone{#1}
 }
 
 % website
@@ -93,17 +99,17 @@
 \let\@info@website\undefined
 \def\@info@website@title{website}
 \newcommand{\website}[2][]{
-	\def\@info@website{#2} 
-	\ifx\relax#1\relax\else
-		\def\@info@website@title{#1}
-	\fi
+    \def\@info@website{#2}
+    \ifx\relax#1\relax\else
+    \def\@info@website@title{#1}
+    \fi
 }
 
 % address
 \let\address\undefined
 \def\@info@address@title{address}
 \newcommand{\address}[1]{
-	\def\@info@address{#1}
+    \def\@info@address{#1}
 }
 
 % citizenship
@@ -111,33 +117,33 @@
 \def\@info@citizenship@title{citizenship}
 \let\@info@citizenship\undefined
 \newcommand{\citizenship}[1]{
-	\def\@info@citizenship{#1}
+    \def\@info@citizenship{#1}
 }
 
 % course
-\let\course\undefined 
+\let\course\undefined
 \let\@info@course\undefined
 \newcommand{\course}[1]{
-	\def\@info@course{#1}
+    \def\@info@course{#1}
 }
 
 % project
-\let\project\undefined 
+\let\project\undefined
 \let\@info@project\undefined
 \newcommand{\project}[1]{
-	\def\@info@project{#1}
+    \def\@info@project{#1}
 }
 
 % textbook
-\let\textbook\undefined 
+\let\textbook\undefined
 \let\@info@book\undefined
 \newcommand{\textbook}[1]{
-	\def\@info@book{#1}
+    \def\@info@book{#1}
 }
 
 % document link
-\let\documentlink\undefined 
+\let\documentlink\undefined
 \let\@info@link\undefined
 \newcommand{\documentlink}[1]{
-	\def\@info@link{#1}
+    \def\@info@link{#1}
 }

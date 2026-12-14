@@ -1,6 +1,9 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesFile{options.def}[2024/02/18]
 
+% For key-value options
+\RequirePackage{xkeyval}
+
 % Language
 \def\@document@language{english}
 \DeclareOption{chinese}{\def\@document@language{chinese}}
@@ -11,6 +14,14 @@
 \DeclareOption{serif}{\@document@sansseriffalse}
 \DeclareOption{sans-serif}{\@document@sansseriftrue}
 
+
+\newcommand{\@document@fontfamily}{}
+\DeclareOptionX{font}{\renewcommand{\@document@fontfamily}{#1}}
+\DeclareOptionX*{\PackageWarning{notes.cls}{`\CurrentOption' ignored}}% For unknown options
+\ExecuteOptionsX{font=cm}% Preset keys, 'section' being the default here
+
+\ProcessOptionsX\relax
+
 % Margin
 \newif\if@document@margin
 \DeclareOption{margin}{\@document@margintrue}
@@ -19,6 +30,9 @@
 \newif\if@document@draft
 \@document@draftfalse
 \DeclareOption{draft}{\@document@drafttrue}
+\newif\if@document@fancyfonts
+\@document@fancyfontsfalse
+\DeclareOption{fancyfonts}{\@document@fancyfontstrue}
 
 % Citation
 \def\@document@citation{apa}
@@ -39,8 +53,6 @@
 \DeclareOption{10pt}{\PassOptionsToClass{10pt}{article}}
 \DeclareOption{11pt}{\PassOptionsToClass{11pt}{article}}
 \DeclareOption{12pt}{\PassOptionsToClass{12pt}{article}}
-\ExecuteOptions{11pt}
-
 % Paper size
 \DeclareOption{a4paper}{\PassOptionsToClass{a4paper}{article}}
 \ExecuteOptions{a4paper}
