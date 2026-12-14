@@ -16,8 +16,8 @@
 % line stretches
 \let\ssetstretch\setstretch
 \renewcommand{\setstretch}[1]{
-	\def\@document@linestretch{#1}
-	\ssetstretch{#1}
+    \def\@document@linestretch{#1}
+    \ssetstretch{#1}
 }
 \setstretch{1.5}
 \def\@document@arraystretch{\@document@linestretch}
@@ -41,41 +41,41 @@
 \newlength{\@document@margin@width}
 \newlength{\@document@margin@sep}
 \if@document@margin
-	\setlength{\@document@margin@width}{1.25\@document@margin@horizontal}
-	\setlength{\@document@margin@sep}{0.25\@document@margin@horizontal}
+\setlength{\@document@margin@width}{1.25\@document@margin@horizontal}
+\setlength{\@document@margin@sep}{0.25\@document@margin@horizontal}
 \else
-	\setlength{\@document@margin@width}{0cm}
-	\setlength{\@document@margin@sep}{0cm}
+\setlength{\@document@margin@width}{0cm}
+\setlength{\@document@margin@sep}{0cm}
 \fi
 
 % set page geometry
 \newcommand{\@document@geometry}{
-	\if@document@margin
-		\geometry{
-			left=\@document@margin@horizontal, right=\@document@margin@horizontal, 
-			bottom=\@document@margin@vertical, top=\@document@margin@vertical, 
-			marginparwidth=\@document@margin@width, marginparsep=\@document@margin@sep, 
-			includemp,
-		}
-	\else
-		\geometry{
-			left=\@document@margin@horizontal, right=\@document@margin@horizontal, 
-			bottom=\@document@margin@vertical, top=\@document@margin@vertical, 
-			marginparwidth=0cm, marginparsep=0cm, 
-		}
-	\fi
+    \if@document@margin
+    \geometry{
+        left=\@document@margin@horizontal, right=\@document@margin@horizontal,
+        bottom=\@document@margin@vertical, top=\@document@margin@vertical,
+        marginparwidth=\@document@margin@width, marginparsep=\@document@margin@sep,
+        includemp,
+    }
+    \else
+    \geometry{
+        left=\@document@margin@horizontal, right=\@document@margin@horizontal,
+        bottom=\@document@margin@vertical, top=\@document@margin@vertical,
+        marginparwidth=0cm, marginparsep=0cm,
+    }
+    \fi
 }
 
 \newcommand{\@document@geometry@nomargin}{
-	\geometry{
-		left=\@document@margin@horizontal, right=\@document@margin@horizontal, 
-		bottom=\@document@margin@vertical, top=\@document@margin@vertical, 
-		marginparwidth=0pt, marginparsep=0pt,
-	}
+    \geometry{
+        left=\@document@margin@horizontal, right=\@document@margin@horizontal,
+        bottom=\@document@margin@vertical, top=\@document@margin@vertical,
+        marginparwidth=0pt, marginparsep=0pt,
+    }
 }
 
 \@document@geometry
 
 % \if@document@draft
-% 	\geometry{showframe}
+%     \geometry{showframe}
 % \fi

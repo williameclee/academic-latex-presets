@@ -8,107 +8,106 @@
 %% Tikz environment settings
 \BeforeBeginEnvironment{tikzpicture}{\footnotesize}
 \pgfplotsset{compat = newest}
-\usetikzlibrary{positioning, angles, calc, trees, 
-	patterns, patterns.meta,
-	decorations, decorations.markings, decorations.pathreplacing, decorations.pathmorphing, decorations.shapes,
-	calligraphy, 
-	arrows.meta
-	}
+\usetikzlibrary{positioning, angles, calc, trees,
+    patterns, patterns.meta,
+    decorations, decorations.markings, decorations.pathreplacing, decorations.pathmorphing, decorations.shapes,
+    calligraphy,
+    arrows.meta
+}
 \usepgfplotslibrary{patchplots, fillbetween}
 \tikzset{>=latex}
 \tikzset{
-	very thin/.style= {line width=\@document@linewidth@verythin},
-	thin/.style= {line width=\@document@linewidth@thin},
-	thick/.style= {line width=\@document@linewidth@thick},
-	very thick/.style= {line width=\@document@linewidth@verythick},
+    very thin/.style= {line width=\@document@linewidth@verythin},
+    thin/.style= {line width=\@document@linewidth@thin},
+    thick/.style= {line width=\@document@linewidth@thick},
+    very thick/.style= {line width=\@document@linewidth@verythick},
 }
 
 %% Custom commands
 \newcommand{\annL}[6][]{
-	% #1: position (t/b), 
-	% #2: start, #3: end, 
-	% #4: position, #5: shift, #6: text
-	\ifthenelse{\equal{#1}{t}}
-		{\def\annLanchor{south}\def\annLrot{-90}\def\annLshift{0.5pt}}
-		{\def\annLanchor{north}\def\annLrot{90}\def\annLshift{-0.5pt}}
-	\coordinate (AE1) at ($(#3)!#4!\annLrot:(#2)$);
-	\coordinate (BE1) at ($(#2)!#4!-\annLrot:(#3)$);
-	\coordinate (AE2) at ($(#3)!#4-#5!\annLrot:(#2)$);
-	\coordinate (BE2) at ($(#2)!#4-#5!-\annLrot:(#3)$);
-	\ifthenelse{\equal{#6}{}}{
-		\draw[>=latex,<->]  (AE2) -- (BE2);
-	}{
-		\draw[>=latex,<->]  (AE2) -- (BE2) node[midway, sloped, fill=white, inner sep=1pt, outer sep=-1pt, yshift=\annLshift]{#6};
-	}
-	\draw (#3) -- (AE1);
-	\draw (#2) -- (BE1);
+    % #1: position (t/b),
+    % #2: start, #3: end,
+    % #4: position, #5: shift, #6: text
+    \ifthenelse{\equal{#1}{t}}
+    {\def\annLanchor{south}\def\annLrot{-90}\def\annLshift{0.5pt}}
+    {\def\annLanchor{north}\def\annLrot{90}\def\annLshift{-0.5pt}}
+    \coordinate (AE1) at ($(#3)!#4!\annLrot:(#2)$);
+    \coordinate (BE1) at ($(#2)!#4!-\annLrot:(#3)$);
+    \coordinate (AE2) at ($(#3)!#4-#5!\annLrot:(#2)$);
+    \coordinate (BE2) at ($(#2)!#4-#5!-\annLrot:(#3)$);
+    \ifthenelse{\equal{#6}{}}{
+        \draw[>=latex,<->]  (AE2) -- (BE2);
+    }{
+        \draw[>=latex,<->]  (AE2) -- (BE2) node[midway, sloped, fill=white, inner sep=1pt, outer sep=-1pt, yshift=\annLshift]{#6};
+    }
+    \draw (#3) -- (AE1);
+    \draw (#2) -- (BE1);
 }
 
 \newcommand{\dir}[3]{
-	\ifthenelse{\equal{#1}{in}}{%
-			\draw #2 circle (#3);
-			\fill #2 circle ({0.2*#3});
-		}{%
-			\draw #2 circle (#3);
-			\draw #2 -- +({0.5*#3},{0.5*#3});
-			\draw #2 -- +(-{0.5*#3},{0.5*#3});
-			\draw #2 -- +(-{0.5*#3},-{0.5*#3});
-			\draw #2 -- +({0.5*#3},-{0.5*#3});
-		}
+    \ifthenelse{\equal{#1}{in}}{%
+        \draw #2 circle (#3);
+        \fill #2 circle ({0.2*#3});
+    }{%
+        \draw #2 circle (#3);
+        \draw #2 -- +({0.5*#3},{0.5*#3});
+        \draw #2 -- +(-{0.5*#3},{0.5*#3});
+        \draw #2 -- +(-{0.5*#3},-{0.5*#3});
+        \draw #2 -- +({0.5*#3},-{0.5*#3});
+    }
 }
-
 
 \RequirePackage{xkeyval, xparse, xstring, etoolbox}
 \newenvironment{complex plane}[1][]{
-	\begin{tikzpicture}
-	\begin{axis}[
-		axis lines=center,
-		axis line style={thick},
-		clip mode=individual,
-		xlabel={$\Re$}, ylabel={$\Im$},
-		axis equal,
-		#1
-	]
-}{
-	\end{axis}
-	\end{tikzpicture}
+    \begin{tikzpicture}
+        \begin{axis}[
+                axis lines=center,
+                axis line style={thick},
+                clip mode=individual,
+                xlabel={$\Re$}, ylabel={$\Im$},
+                axis equal,
+                #1
+            ]
+        }{
+        \end{axis}
+    \end{tikzpicture}
 }
 \newenvironment{complex plane*}[1][]{
-	\begin{tikzpicture}
-	\begin{axis}[
-		axis lines=center,
-		axis line style={thick},
-		clip mode=individual,
-		xtick=\empty, ytick=\empty,
-		xlabel={$\Re$}, ylabel={$\Im$},
-		axis equal,
-		#1
-	]
-}{
-	\end{axis}
-	\end{tikzpicture}
+    \begin{tikzpicture}
+        \begin{axis}[
+                axis lines=center,
+                axis line style={thick},
+                clip mode=individual,
+                xtick=\empty, ytick=\empty,
+                xlabel={$\Re$}, ylabel={$\Im$},
+                axis equal,
+                #1
+            ]
+        }{
+        \end{axis}
+    \end{tikzpicture}
 }
 
 % Get coordinates of a point
 \newcommand{\gettikzxy}[3]{%
-	\tikz@scan@one@point\pgfutil@firstofone#1\relax
-	\ifx\relax#2\relax
-		\def#2{0}%
-	\fi
-	\ifx\relax#3\relax
-		\def#3{0}%
-	\fi
+    \tikz@scan@one@point\pgfutil@firstofone#1\relax
+    \ifx\relax#2\relax
+    \def#2{0}%
+    \fi
+    \ifx\relax#3\relax
+    \def#3{0}%
+    \fi
 }
 
 % Random line styles
 % \tikzset{
-% 	subduction/.style={
-% 		decoration={
-% 			markings,
-% 			mark=between positions 0.1 and 0.9 step 18pt with {
-% 				\fill (0,0) -- ++(3pt,-6pt) -- ++(3pt,6pt);
-% 			}
-% 		},
-% 		postaction={decorate}
-% 	}
+%     subduction/.style={
+%         decoration={
+%             markings,
+%             mark=between positions 0.1 and 0.9 step 18pt with {
+%                 \fill (0,0) -- ++(3pt,-6pt) -- ++(3pt,6pt);
+%             }
+%         },
+%         postaction={decorate}
+%     }
 % };

@@ -55,7 +55,6 @@
 \DeclareOption{ptys}{\@subject@planetarysciencetrue}
 \DeclareOption{lpl}{\@subject@planetarysciencetrue}
 
-
 \ProcessOptions\relax
 
 \PassOptionsToPackage{toc, style=index, nogroupskip, nopostdot, automake}{glossaries-extra}
@@ -68,35 +67,35 @@
 % \setglossarystyle{mcolindex}
 
 \if@subject@mathematics
-	\input{glossaries-mathematics.def}
+\input{glossaries-mathematics.def}
 \fi
 \if@subject@atmosphericsciences
-	\input{variables-atmosphericsciences.def}
-	\input{glossaries-atmosphericsciences.def}
+\input{variables-atmosphericsciences.def}
+\input{glossaries-atmosphericsciences.def}
 \fi
 \if@subject@biology
-	\input{glossaries-biology.def}
+\input{glossaries-biology.def}
 \fi
 \if@subject@chemistry
-	\input{variables-chemistry.def}
-	\input{glossaries-chemistry.def}
+\input{variables-chemistry.def}
+\input{glossaries-chemistry.def}
 \fi
 \if@subject@geosciences
-	\input{variables-geosciences.def}
-	\input{glossaries-geosciences.def}
-	\input{glossaries-geophysics.def}
-	\input{glossaries-structuralgeology.def}
-	\input{glossaries-energygeoscience.def}
-	\input{glossaries-mineralsrocks.def}
+\input{variables-geosciences.def}
+\input{glossaries-geosciences.def}
+\input{glossaries-geophysics.def}
+\input{glossaries-structuralgeology.def}
+\input{glossaries-energygeoscience.def}
+\input{glossaries-mineralsrocks.def}
 \fi
 \if@subject@oceanography
-	\input{variables-oceanography.def}
-	\input{glossaries-oceanography.def}
+\input{variables-oceanography.def}
+\input{glossaries-oceanography.def}
 \fi
 \if@subject@physics
-	\input{variables-physics.def}
-	\input{glossaries-physics.def}
+\input{variables-physics.def}
+\input{glossaries-physics.def}
 \fi
 \if@subject@planetaryscience
-	\input{glossaries-planetaryscience.def}
+\input{glossaries-planetaryscience.def}
 \fi

@@ -14,7 +14,6 @@
 \DeclareOption{serif}{\@document@sansseriffalse}
 \DeclareOption{sans-serif}{\@document@sansseriftrue}
 
-
 \newcommand{\@document@fontfamily}{}
 \DeclareOptionX{font}{\renewcommand{\@document@fontfamily}{#1}}
 \DeclareOptionX*{\PackageWarning{notes.cls}{`\CurrentOption' ignored}}% For unknown options
@@ -37,9 +36,8 @@
 % Citation
 \def\@document@citation{apa}
 \DeclareOption{numeric}{\def\@document@citation{numeric}
-	\PassOptionsToPackage{sorting=none}{biblatex}
+    \PassOptionsToPackage{sorting=none}{biblatex}
 }
-
 
 % Subject-specific glossaries and variables
 \newif\if@subjects@active
@@ -51,7 +49,6 @@
 \DeclareOption{math}{\@subjects@activetrue\PassOptionsToPackage{math}{subjects}}
 \DeclareOption{phys}{\@subjects@activetrue\PassOptionsToPackage{phys}{subjects}}
 \DeclareOption{chem}{\@subjects@activetrue\PassOptionsToPackage{chem}{subjects}}
-
 
 %% Default options
 % Font size
