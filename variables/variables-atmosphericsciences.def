@@ -2,10 +2,10 @@
 \ProvidesFile{variables-atmosphericsciences.def}[2024/02/20]
 
 
-\def\Tv{{\mathss{T}{v}}}
-\def\Td{{\mathss{T}{d}}}
-\def\TLCL{{\mathss{T}{c}}}
-\def\Tc{{\mathss{T}{c}}}
+\def\Tv{{\mathss{T}[v]}}
+\def\Td{{\mathss{T}[d]}}
+\def\TLCL{{\mathss{T}[c]}}
+\def\Tc{{\mathss{T}[c]}}
 \def\Tw{{\mathss{T}{w}}}
 \def\Te{{\mathss{T}{e}}}
 \def\Ti{{\mathss{T}{i}}}
@@ -20,15 +20,15 @@
 \def\es{{\mathss{e}{s}}}
 \def\ei{{\mathss{e}{i}}}
 \def\pd{{\mathss{e}{d}}}
-\def\qv{{\mathss{q}{v}}}
-\def\qc{{\mathss{q}{c}}}
-\def\qt{{\mathss{q}{t}}}
-\def\qvs{{\mathss{q}{vs}}}
-\def\qvi{{\mathss{q}{vi}}}
-\def\rv{{\mathss{r}{v}}}
-\def\rvs{{\mathss{r}{vs}}}
-\def\rl{{\mathss{r}{l}}}
-\def\rc{{\mathss{r}{c}}}
+\def\qv{{\mathss{q}[v]}}
+\def\qc{{\mathss{q}[c]}}
+\def\qt{{\mathss{q}[t]}}
+\def\qvs{{\mathss{q}[vs]}}
+\def\qvi{{\mathss{q}[vi]}}
+\def\rv{{\mathss{r}[v]}}
+\def\rvs{{\mathss{r}[vs]}}
+\def\rl{{\mathss{r}[l]}}
+\def\rc{{\mathss{r}[c]}}
 \def\rt{{\mathss{r}{t}}}
 \def\md{{\mathss{m}{d}}}
 \def\mv{{\mathss{m}{v}}}

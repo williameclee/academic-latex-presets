@@ -13,7 +13,11 @@
 \def\@mathematics@vector{bold}
 
 %% Maths
-\RequirePackage{amsmath, amsthm, amsfonts, cancel, mathtools}
+% \RequirePackage{amsmath, amsthm, amssymb, amsfonts, cancel, mathtools}
+\RequirePackage{amsmath, amsthm, cancel, mathtools}
+\@ifpackageloaded{unicode-math}{}{%
+    \@ifpackageloaded{newtxmath}{}{\RequirePackage{amssymb, amsfonts}}%
+}
 % \RequirePackage{wasysym} % additional symbols
 % \RequirePackage{bbding} % for \Checkmark
 
@@ -25,414 +29,445 @@
 \input{units.def}
 
 %% 10^x notation
-% \newcommand{\order}[2][10]{\cdot {#1}^{#2}}
 \NewDocumentCommand{\order}{sO{10}m}{
-	\IfBooleanTF#1%
-	{{#2}^{#3}}%
-	{\cdot {#2}^{#3}}%
+    \IfBooleanTF#1%
+    {{#2}^{#3}}%
+    {\cdot{#2}^{#3}}%
 }
 
 %% Matrices
-\newenvironment{amatrix}{\left\langle\begin{matrix}}{\end{matrix}\right\rangle}
+\newenvironment{amatrix}{\left\langle%
+\begin{matrix}}{
+\end{matrix}\right\rangle}
 \BeforeBeginEnvironment{matrix}{\renewcommand{\arraystretch}{0.8}}
 \BeforeBeginEnvironment{bmatrix}{\renewcommand{\arraystretch}{0.8}}
+\BeforeBeginEnvironment{pmatrix}{\renewcommand{\arraystretch}{0.8}}
 \BeforeBeginEnvironment{vmatrix}{\renewcommand{\arraystretch}{0.8}}
 \BeforeBeginEnvironment{array}{\ifmmode\renewcommand{\arraystretch}{0.8}\fi}
 
 \newcommand{\sbmatrix}[1]{\left[#1\right]}
 % \newcommand{\sbmatrix}[1]{\begin{bmatrix}\displaystyle#1\end{bmatrix}}
-	
+
 %% Proof and solution
 \renewcommand\qedsymbol{\textcolor{\accentcolour}{$\square$}}
 % proof
 \def\@mathematics@proof@title{Proof}
 \renewenvironment{proof}[1][\@mathematics@proof@title]{\par
-	\pushQED{\qed}%
-	\normalfont\topsep6\p@\@plus6\p@\relax
-	\trivlist%
-	\item\relax{\sffamily\color{\accentcolour}#1\@addpunct{.}}\hspace\labelsep\ignorespaces%
+    \pushQED{\qed}%
+    \normalfont\topsep6\p@\@plus6\p@\relax
+    \trivlist%
+\item\relax{\sffamily\color{\accentcolour}#1\@addpunct{.}}\hspace\labelsep\ignorespaces%
 }{%
-	\popQED\endtrivlist\@endpefalse
+    \popQED\endtrivlist\@endpefalse
 }
 % proof of theorem
 \def\@mathematics@theoremproof@conjunction{of}
 \NewDocumentEnvironment{theorem proof}{O{} O{}}{% #1: theorem label, #2: theorem prependix
-	\if\relax#2\relax
-		\if\relax#1\relax
-			\let\@mathematics@theoremproof@label\@env@currentlabel
-		\else
-			\def\@mathematics@theoremproof@label{#1}
-		\fi
-		\StrBefore{\@mathematics@theoremproof@label}{:}[\@mathematics@theoremproof@env]
-		\ifx\@mathematics@theoremproof@env\@env@theorem@label
-			\let\@mathematics@theoremproof@title\@env@theorem@title
-		\fi
-		\ifx\@mathematics@theoremproof@env\@env@lemma@label
-			\let\@mathematics@theoremproof@title\@env@lemma@title
-		\fi
-		\ifx\@mathematics@theoremproof@env\@env@definition@label
-			\let\@mathematics@theoremproof@title\@env@definition@title
-		\fi
-		\ifx\@mathematics@theoremproof@env\@env@corollary@label
-			\let\@mathematics@theoremproof@title\@env@corollary@title
-		\fi
-		\ifx\@mathematics@theoremproof@env\@env@remark@label
-			\let\@mathematics@theoremproof@title\@env@remark@title
-		\fi
-		\ifx\@mathematics@theoremproof@env\@env@equation@label
-			\begin{proof}[\@mathematics@proof@title~\@mathematics@theoremproof@conjunction~\eqref{\@mathematics@theoremproof@label}.]
-		\else
-			\begin{proof}[\@mathematics@proof@title~\@mathematics@theoremproof@conjunction~\@mathematics@theoremproof@title~\ref{\@mathematics@theoremproof@label}.]
-		\fi
-	\else
-		\begin{proof}[\@mathematics@proof@title~\@mathematics@theoremproof@conjunction~{\MakeUppercase#2}~\ref{#1}.]
-	\fi
-}{
-	\end{proof}
-}
-% solution
-\let\solution\@undefined
-\let\endsolution\@undefined
-\def\@mathematics@solution@title{Solution}
-\newenvironment{solution}{
-	\renewcommand\qedsymbol{\textcolor{\accentcolour}{$\blacksquare$}}\begin{proof}[\@mathematics@solution@title]
-}{
-	\end{proof}
-}
 
-%% Upright math
-\DeclareMathOperator{\@mathematics@e}{e}
-\newcommand{\e}[1][]{\@mathematics@e\ifx\relax#1\relax\else^{#1}\fi}
-\DeclareMathOperator{\Texp}{\mathcal{T}\!exp}
-\let\ii\i
-\DeclareMathOperator{\@mathematics@i}{i}
-\renewcommand{\i}{\ifmmode\@mathematics@i\else\ii\fi}
+    \if\relax#2\relax
+    \if\relax#1\relax
+    \let\@mathematics@theoremproof@label\@env@currentlabel
+    \else
+    \def\@mathematics@theoremproof@label{#1}
+    \fi
+    \StrBefore{\@mathematics@theoremproof@label}{:}[\@mathematics@theoremproof@env]
+    \ifx\@mathematics@theoremproof@env\@env@theorem@label
+    \let\@mathematics@theoremproof@title\@env@theorem@title
+    \fi
+    \ifx\@mathematics@theoremproof@env\@env@lemma@label
+    \let\@mathematics@theoremproof@title\@env@lemma@title
+    \fi
+    \ifx\@mathematics@theoremproof@env\@env@definition@label
+    \let\@mathematics@theoremproof@title\@env@definition@title
+    \fi
+    \ifx\@mathematics@theoremproof@env\@env@corollary@label
+    \let\@mathematics@theoremproof@title\@env@corollary@title
+    \fi
+    \ifx\@mathematics@theoremproof@env\@env@remark@label
+    \let\@mathematics@theoremproof@title\@env@remark@title
+    \fi
+    \ifx\@mathematics@theoremproof@env\@env@equation@label
+    \begin{proof}[\@mathematics@proof@title~\@mathematics@theoremproof@conjunction~\eqref{\@mathematics@theoremproof@label}.]
+        \else
+        \begin{proof}[\@mathematics@proof@title~\@mathematics@theoremproof@conjunction~\@mathematics@theoremproof@title~\ref{\@mathematics@theoremproof@label}.]
+            \fi
+            \else
+            \begin{proof}[\@mathematics@proof@title~\@mathematics@theoremproof@conjunction~{\MakeUppercase#2}~\ref{#1}.]
+                \fi
+            }{
+            \end{proof}
+        }
+        % solution
+        \let\solution\@undefined
+        \let\endsolution\@undefined
+        \def\@mathematics@solution@title{Solution}
+        \newenvironment{solution}{
+            \renewcommand\qedsymbol{\textcolor{\accentcolour}{$\blacksquare$}}
+            \begin{proof}[\@mathematics@solution@title]
+            }{
+            \end{proof}
+        }
 
-% \newcommand{\diff}[1][]{{\mathop{\mathrm{d}#1}}}
-\def\Diff{\mathop{}\!\mathrm{D}}
-\NewDocumentCommand{\diff}{O{}O{}}{%
-	\mathop{\mathrm{d}^{#2}#1}
-}
+        %% Upright math
+        % \DeclareMathOperator{\@mathematics@e}{e}
+        % \newcommand{\e}[1][]{\@mathematics@e\ifx\relax#1\relax\else^{#1}\fi}
+        \newcommand{\e}[1][]{\mathrm{e}\ifx\relax#1\relax\else^{#1}\fi}
+        \DeclareMathOperator{\Texp}{\mathcal{T}\!exp}
+        \let\ii\i
+        % \DeclareMathOperator{\@mathematics@i}{i}
+        % \renewcommand{\i}{\ifmmode\@mathematics@i\else\ii\fi}
+        \renewcommand{\i}{\ifmmode\mathrm{i}\else\ii\fi}
 
-%% Differentiation
-\RequirePackage{suffix}
-\WithSuffix\newcommand\frac*[2]{{{#1}/{#2}}} 
-\newcommand{\hfrac}[2]{\frac*{#1}{#2}} % legacy command
+        \NewDocumentCommand{\Diff}{O{}O{}}{%
+            \mathop{\mathrm{D}^{#2}#1}%
+        }
+        \NewDocumentCommand{\diff}{O{}O{}}{%
+            \mathop{\mathrm{d}^{#2}#1}%
+        }
 
-\NewDocumentCommand{\Ifnum}{m O{1} mm}{% #1: number 1, #2: number 2, #3: if true, #4: if false
-	% Used to compare if the order of derivative is (a number and is) 1
-	\if!\ifnum9<1#1!\fi{}\ifnum#1=#2%
-		#3%
-	\else
-		#4%
-	\fi\else 
-		#4%
-	\fi
-}
-\NewDocumentCommand{\difffrac}{s O{1} mm}{% #1: starred (horizontal), #2: order, #3: numerator, #4: denominator
-	\Ifnum{#2}{%
-		\IfBooleanTF#1%
-			{{\mathrm{d}#3/\mathrm{d}{#4}}}%
-			{\frac{\mathrm{d}{#3}}{\mathrm{d}{#4}}}%
-	}{%
-		\IfBooleanTF#1%
-			{{\mathrm{d}^{#2}{#3}/\mathrm{d}{#4}^{#2}}}%
-			{\frac{\mathrm{d}^{#2}{#3}}{\mathrm{d}{#4}^{#2}}}%
-	}%
-}
-\newcommand{\hdifffrac}[2]{\difffrac*{#1}{#2}} % legacy command
-\NewDocumentCommand{\difffracs}{s O{2}mm}{% legacy command
-	\IfBooleanTF#1%
-	{\difffrac*[#2]{#3}{#4}}{\difffrac[#2]{#3}{#4}}%
-}
-\newcommand{\hdifffracs}[3][2]{\difffracs*[#1]{#2}{#3}} % legacy command
-\NewDocumentCommand{\Difffrac}{s O{1} mm}{% #1: starred (horizontal), #2: order, #3: numerator, #4: denominator
-	\Ifnum{#2}{%
-		\IfBooleanTF#1%
-			{\Diff{#3}/\mathrm{D}{#4}}%
-			{\frac{\mathrm{D}{#3}}{\mathrm{D}{#4}}}%
-	}{%
-		\IfBooleanTF#1%
-			{\Diff^{#2}{#3}/\mathrm{D}{#4}^{#2}}%
-			{\frac{\mathrm{D}^{#2}{#3}}{\mathrm{D}{#4}^{#2}}}%
-	}%
-}
-\newcommand{\hDifffrac}[2]{\Difffrac*{#1}{#2}} % legacy command
-\NewDocumentCommand{\Difffracs}{s O{2}mm}{% legacy command
-	\IfBooleanTF#1%
-	{\Difffrac*[#2]{#3}{#4}}{\Difffrac[#2]{#3}{#4}}%
-}
-\newcommand{\hDifffracs}[3][2]{\Difffracs*[#1]{#2}{#3}} % legacy command
-\NewDocumentCommand{\partfrac}{s O{1}mm}{% #1: starred (horizontal), #2: order, #3: numerator, #4: denominator
-	\Ifnum{#2}{%
-		\IfBooleanTF#1%
-			{\partial{#3}/\partial{#4}}%
-			{\frac{\partial{#3}}{\partial{#4}}}%
-	}{%
-		\IfBooleanTF#1%
-			{{\partial^{#2}{#3}/\partial{#4}^{#2}}}%
-			{\frac{\partial^{#2}{#3}}{\partial{#4}^{#2}}}%
-	}%
-}
-\newcommand{\hpartfrac}[2]{\partfrac*{#1}{#2}} % legacy command
-\newcommand{\partfracs}[3]{%
-	\frac{\partial^2#1}{\partial#2\partial#3}%
-}
-% \NewDocumentCommand{\partfracs}{s O{2}mm}{% legacy command
-% 	\IfBooleanTF#1%
-% 	{{\partial^{#2}{#3}/\partial{#4}^{#2}}}%
-% 	{\frac{\partial^{#2}{#3}}{\partial{#4}^{#2}}}%
-% }
-\newcommand{\hpartfracs}[3][2]{\partfracs*[#1]{#2}{#3}} % legacy command
-\NewDocumentCommand{\Deltafrac}{s O{1}mm}{%
-	\Ifnum{#2}{%
-		\IfBooleanTF#1%
-			{\Delta{#3}/\Delta{#4}}%
-			{\frac{\Delta{#3}}{\Delta{#4}}}%
-	}{%
-		\IfBooleanTF#1%
-			{{\Delta^{#2}{#3}/\Delta{#4}^{#2}}}%
-			{\frac{\Delta^{#2}{#3}}{\Delta{#4}^{#2}}}%
-	}%
-}
-\newcommand{\hDeltafrac}[2]{\Deltafrac*{#1}{#2}} % legacy command
-\NewDocumentCommand{\Deltafracs}{s O{2}mm}{% legacy command
-	\IfBooleanTF#1%
-	{{\Delta^{#2}{#3}/\Delta{#4}^{#2}}}%
-	{\frac{\Delta^{#2}{#3}}{\Delta{#4}^{#2}}}%
-}
-\newcommand{\hDeltafracs}[3][2]{\Deltafracs*[#1]{#2}{#3}} % legacy command
+        %% Differentiation
+        \RequirePackage{suffix}
+        \WithSuffix\newcommand\frac*[2]{{{#1}/{#2}}}
+        \newcommand{\hfrac}[2]{\frac*{#1}{#2}} % legacy command
 
-%% Integrals
-\NewDocumentCommand{\intlims}{m O{}}{\int\limits_{#1}^{#2}}
-\NewDocumentCommand{\intlimspm}{s m}{%
-		\IfBooleanTF#1%
-			{\int\limits_{-#2}^{+#2}}%
-			{\int\limits_{-#2}^{#2}}%
-}
-\newcommand{\fxnlims}[3]{{\left[#1\right]_{#2}^{#3}}}
+        \NewDocumentCommand{\Ifnum}{m O{1} mm}{% #1: number 1, #2: number 2, #3: if true, #4: if false
+            % Used to compare if the order of derivative is (a number and is) 1
+            \if!\ifnum9<1#1!\fi{}\ifnum#1=#2%
+            #3%
+            \else
+            #4%
+            \fi\else
+            #4%
+            \fi
+        }
+        \NewDocumentCommand{\difffrac}{s O{1} m O{} m}{% #1: starred (horizontal), #2: order, #3: numerator, #4/5: denominator
+            \Ifnum{#2}{%
+                \IfBooleanTF#1%
+                {{\diff[#3]/#4\diff[#5]}}%
+                {\frac{\diff[#3]}{#4\diff[#5]}}%
+                % {{\mathrm{d}#3/\mathrm{d}{#5}}}%
+                % {\frac{\mathrm{d}{#3}}{\mathrm{d}{#5}}}%
+            }{%
+                \IfBooleanTF#1%
+                {{\diff[#3][#2]/#4\diff[#5]^{#2}}}%
+                {\frac{\diff[#3][#2]}{#4\diff[#5]^{#2}}}%
+                % {{\mathrm{d}^{#2}{#3}/\mathrm{d}{#5}^{#2}}}%
+                % {\frac{\mathrm{d}^{#2}{#3}}{\mathrm{d}{#5}^{#2}}}%
+            }%
+        }
+        \newcommand{\hdifffrac}[2]{\difffrac*{#1}{#2}} % legacy command
+        \NewDocumentCommand{\difffracs}{s O{2}mm}{% legacy command
+            \IfBooleanTF#1%
+            {\difffrac*[#2]{#3}{#4}}{\difffrac[#2]{#3}{#4}}%
+        }
+        \newcommand{\hdifffracs}[3][2]{\difffracs*[#1]{#2}{#3}} % legacy command
+        \NewDocumentCommand{\Difffrac}{s O{1} m O{} m}{% #1: starred (horizontal), #2: order, #3: numerator, #4/5: denominator
+            \Ifnum{#2}{%
+                \IfBooleanTF#1%
+                {\Diff{#3}/\mathrm{D}{#5}}%
+                {\frac{\mathrm{D}{#3}}{\mathrm{D}{#5}}}%
+            }{%
+                \IfBooleanTF#1%
+                {\Diff^{#2}{#3}/\mathrm{D}{#5}^{#2}}%
+                {\frac{\mathrm{D}^{#2}{#3}}{\mathrm{D}{#5}^{#2}}}%
+            }%
+        }
+        \newcommand{\hDifffrac}[2]{\Difffrac*{#1}{#2}} % legacy command
+        \NewDocumentCommand{\Difffracs}{s O{2}mm}{% legacy command
+            \IfBooleanTF#1%
+            {\Difffrac*[#2]{#3}{#4}}{\Difffrac[#2]{#3}{#4}}%
+        }
+        \newcommand{\hDifffracs}[3][2]{\Difffracs*[#1]{#2}{#3}} % legacy command
+        \NewDocumentCommand{\partfrac}{s O{1} m O{} m}{% #1: starred (horizontal), #2: order, #3: numerator, #4/5: denominator
+            \Ifnum{#2}{%
+                \IfBooleanTF#1%
+                {\partial{#3}/#4\partial{#5}}%
+                {\frac{\partial{#3}}{#4\partial{#5}}}%
+                % {\partial{#3}/\partial{#5}}%
+                % {\frac{\partial{#3}}{\partial{#5}}}%
+            }{%
+                \IfBooleanTF#1%
+                {{\partial^{#2}{#3}/#4\partial{#5}^{#2}}}%
+                {\frac{\partial^{#2}{#3}}{#4\partial{#5}^{#2}}}%
+                % {{\partial^{#2}{#3}/\partial{#5}^{#2}}}%
+                % {\frac{\partial^{#2}{#3}}{\partial{#5}^{#2}}}%
+            }%
+        }
+        \newcommand{\hpartfrac}[2]{\partfrac*{#1}{#2}} % legacy command
+        \newcommand{\partfracs}[3]{%
+            \frac{\partial^2#1}{\partial#2\partial#3}%
+        }
+        % \NewDocumentCommand{\partfracs}{s O{2}mm}{% legacy command
+        %     \IfBooleanTF#1%
+        %     {{\partial^{#2}{#3}/\partial{#4}^{#2}}}%
+        %     {\frac{\partial^{#2}{#3}}{\partial{#4}^{#2}}}%
+        % }
+        \newcommand{\hpartfracs}[3][2]{\partfracs*[#1]{#2}{#3}} % legacy command
+        \NewDocumentCommand{\Deltafrac}{s O{1}mm}{%
+            \Ifnum{#2}{%
+                \IfBooleanTF#1%
+                {\Delta{#3}/\Delta{#4}}%
+                {\frac{\Delta{#3}}{\Delta{#4}}}%
+            }{%
+                \IfBooleanTF#1%
+                {{\Delta^{#2}{#3}/\Delta{#4}^{#2}}}%
+                {\frac{\Delta^{#2}{#3}}{\Delta{#4}^{#2}}}%
+            }%
+        }
+        \newcommand{\hDeltafrac}[2]{\Deltafrac*{#1}{#2}} % legacy command
+        \NewDocumentCommand{\Deltafracs}{s O{2}mm}{% legacy command
+            \IfBooleanTF#1%
+            {{\Delta^{#2}{#3}/\Delta{#4}^{#2}}}%
+            {\frac{\Delta^{#2}{#3}}{\Delta{#4}^{#2}}}%
+        }
+        \newcommand{\hDeltafracs}[3][2]{\Deltafracs*[#1]{#2}{#3}} % legacy command
 
-%% Transforms
-\NewDocumentCommand{\lt}{m O{}}{% #1: function, #2: domain
-	\mathcal{L}\left[#1\right]\ifx\relax#2\relax\else\left(#2\right)\fi%
-}
-\NewDocumentCommand{\ilt}{m O{}}{% #1: function, #2: domain
-	\mathcal{L}^{-1}\left[#1\right]\ifx\relax#2\relax\else\left(#2\right)\fi%
-}
-\NewDocumentCommand{\ft}{m O{}}{% #1: function, #2: domain
-	\mathcal{F}\left[#1\right]\ifx\relax#2\relax\else\left(#2\right)\fi%
-}
-\NewDocumentCommand{\ift}{m O{}}{% #1: function, #2: domain
-	\mathcal{F}^{-1}\left[#1\right]\ifx\relax#2\relax\else\left(#2\right)\fi%
-}
-\NewDocumentCommand{\fct}{m O{}}{% #1: function, #2: domain
-	\mathcal{F}_{\mathrm{c}}\left[#1\right]\ifx\relax#2\relax\else\left(#2\right)\fi%
-}
-\NewDocumentCommand{\ifct}{m O{}}{% #1: function, #2: domain
-	\mathcal{F}_{\mathrm{c}}^{-1}\left[#1\right]\ifx\relax#2\relax\else\left(#2\right)\fi%
-}
-\NewDocumentCommand{\fst}{m O{}}{% #1: function, #2: domain
-	\mathcal{F}_{\mathrm{s}}\left[#1\right]\ifx\relax#2\relax\else\left(#2\right)\fi%
-}
-\NewDocumentCommand{\ifst}{m O{}}{% #1: function, #2: domain
-	\mathcal{F}_{\mathrm{s}}^{-1}\left[#1\right]\ifx\relax#2\relax\else\left(#2\right)\fi%
-}
+        %% Integrals
+        \NewDocumentCommand{\intlims}{m O{}}{\int\limits_{#1}^{#2}}
+        \NewDocumentCommand{\intlimspm}{s m}{%
+            \IfBooleanTF#1%
+            {\int\limits_{-#2}^{+#2}}%
+            {\int\limits_{-#2}^{#2}}%
+        }
+        \newcommand{\fxnlims}[3]{{\left[#1\right]_{#2}^{#3}}}
 
-%% Custom code
-\DeclareMathOperator{\softmax}{softmax}
-\DeclareMathOperator{\ReLU}{ReLU}
-\DeclareMathOperator{\LayerNorm}{LayerNorm}
-\DeclareMathOperator{\diag}{diag}
-\def\textand{\ \text{and}\ }
-\def\textor{\ \text{or}\ }
-\def\suchthat{\text{ s.t. }}
-\def\contradictssign{\rightarrow\!\leftarrow}
-\newcommand{\contradicts}[1][]{%
-	\ifx\relax#1\relax
-		~(\contradictssign)~%
-	\else
-	~(\contradictssign: \text{ #1})~%
-	\fi
-}
-\def\cross{\times}
-\let\Span\undefined
-\let\O\undefined
-\newcommand{\abs}[1]{{\left|#1\right|}}
-\NewDocumentCommand{\norm}{O{}mO{}}{%
-	{{\left\lVert{#2}\right\rVert_{#3}}^{#1}}
-}
-\newcommand{\inv}[1]{{#1^{-1}}}
-\newcommand{\trans}[1]{{#1^{\top}}} % European notation
-\newcommand{\ctrans}[1]{{{#1}^{*}}} % conjugate transpose, European notation
-\newcommand{\comp}[1]{{{#1}^{\mathrm{C}}}}
-\NewDocumentCommand{\set}{m O{}}{% #1: set, #2: condition
-	\left\{#1\ifx\relax#2\relax\else{}\middle|{}#2\fi\right\} %
-}
-% \newcommand{\set}[2]{\left\{#1{}\middle|{}#2\right\}}
-\newcommand{\O}[1]{\mathcal{O}\left(#1\right)}
-\newcommand{\dimension}[1]{{}\mathop{\left[\mathrm{#1}\right]}{}}
-\newcommand{\intpm}[1]{\int\limits_{-#1}^{#1}}
-\newcommand{\innerprod}[2]{\left\langle#1,#2\right\rangle}
-% \newcommand{\mathss}[3][]{{{#2}\ifx\relax#1\relax\else^{#1}\fi_{\mathrm{#3}}}}
-\NewDocumentCommand{\mathss}{mO{}O{}}{%
-	{{#1}\ifx\relax#2\relax\else_{\mathrm{#2}}\fi%
-	\ifx\relax#3\relax\else^{\mathrm{#3}}\fi}%
-}
-\newcommand{\fhat}[1][]{\hat{f}_{#1}}
+        %% Transforms
+        \NewDocumentCommand{\lt}{m O{}}{% #1: function, #2: domain
+            \mathcal{L}\left[#1\right]\ifx\relax#2\relax\else\left(#2\right)\fi%
+        }
+        \NewDocumentCommand{\ilt}{m O{}}{% #1: function, #2: domain
+            \mathcal{L}^{-1}\left[#1\right]\ifx\relax#2\relax\else\left(#2\right)\fi%
+        }
+        \NewDocumentCommand{\ft}{m O{}}{% #1: function, #2: domain
+            \mathcal{F}\left[#1\right]\ifx\relax#2\relax\else\left(#2\right)\fi%
+        }
+        \NewDocumentCommand{\ift}{m O{}}{% #1: function, #2: domain
+            \mathcal{F}^{-1}\left[#1\right]\ifx\relax#2\relax\else\left(#2\right)\fi%
+        }
+        \NewDocumentCommand{\fct}{m O{}}{% #1: function, #2: domain
+            \mathcal{F}_{\mathrm{c}}\left[#1\right]\ifx\relax#2\relax\else\left(#2\right)\fi%
+        }
+        \NewDocumentCommand{\ifct}{m O{}}{% #1: function, #2: domain
+            \mathcal{F}_{\mathrm{c}}^{-1}\left[#1\right]\ifx\relax#2\relax\else\left(#2\right)\fi%
+        }
+        \NewDocumentCommand{\fst}{m O{}}{% #1: function, #2: domain
+            \mathcal{F}_{\mathrm{s}}\left[#1\right]\ifx\relax#2\relax\else\left(#2\right)\fi%
+        }
+        \NewDocumentCommand{\ifst}{m O{}}{% #1: function, #2: domain
+            \mathcal{F}_{\mathrm{s}}^{-1}\left[#1\right]\ifx\relax#2\relax\else\left(#2\right)\fi%
+        }
 
-%% Colour settings
-\providecommand{\accentcolour}{black}
-\define@key{mathematics}{color}[\accentcolour]{
-	\def\@mathematics@accentcolor{#1}
-}
-\define@key{mathematics}{cancelto}[]{
-	\def\@mathematics@cancelto{#1}
-}
-\define@key{mathematics}{to}[]{
-	\def\@mathematics@cancelto{#1}
-}
+        %% Custom code
+        \DeclareMathOperator{\softmax}{softmax}
+        \DeclareMathOperator{\ReLU}{ReLU}
+        \DeclareMathOperator{\LayerNorm}{LayerNorm}
+        \DeclareMathOperator{\diag}{diag}
+        \def\textand{\ \text{and}\ }
+        \def\textor{\ \text{or}\ }
+        \def\suchthat{\text{ s.t. }}
+        \def\contradictssign{\rightarrow\!\leftarrow}
+        \newcommand{\contradicts}[1][]{%
+            \ifx\relax#1\relax
+            ~(\contradictssign)~%
+            \else
+            ~(\contradictssign: \text{ #1})~%
+            \fi
+        }
+        \def\cross{\times}
+        \let\Span\undefined%
+        \let\O\undefined%
+        \newcommand{\abs}[1]{{\left|#1\right|}}
+        \NewDocumentCommand{\norm}{O{}mO{}}{%
+            {{\left\lVert{#2}\right\rVert_{#3}}^{#1}}
+        }
+        \newcommand{\inv}[1]{{#1^{-1}}}
+        \newcommand{\trans}[1]{{#1^{\top}}} % European notation
+        \newcommand{\ctrans}[1]{{{#1}^{*}}} % conjugate transpose, European notation
+        \newcommand{\comp}[1]{{{#1}^{\mathrm{C}}}}
+        \NewDocumentCommand{\set}{m O{}}{% #1: set, #2: condition
+            \left\{#1\ifx\relax#2\relax\else{}\middle|{}#2\fi\right\} %
+        }
+        % \newcommand{\set}[2]{\left\{#1{}\middle|{}#2\right\}}
+        \newcommand{\O}[1]{\mathcal{O}\left(#1\right)}
+        \newcommand{\dimension}[1]{{}\mathop{\left[\mathrm{#1}\right]}{}}
+        \newcommand{\intpm}[1]{\int\limits_{-#1}^{#1}}
+        \newcommand{\innerprod}[2]{\left\langle#1,#2\right\rangle}
+        % \newcommand{\mathss}[3][]{{{#2}\ifx\relax#1\relax\else^{#1}\fi_{\mathrm{#3}}}}
+        \NewDocumentCommand{\mathss}{mO{}O{}}{%
+            {{#1}\ifx\relax#2\relax\else_{\mathrm{#2}}\fi%
+            \ifx\relax#3\relax\else^{\mathrm{#3}}\fi}%
+        }
+        \newcommand{\fhat}[1][]{\hat{f}_{#1}}
 
-\newcommand{\des}[2][]{{{}%
-	\def\@mathematics@accentcolor{\accentcolour}%
-	\setkeys{mathematics}{#1}%
-	\color{\@mathematics@accentcolor}%
-	\text{#2}%
-{}}}
-\newcommand{\desmath}[2][]{{%
-	\def\@mathematics@accentcolor{\accentcolour}%
-	\setkeys{mathematics}{#1}%
-	\color{\@mathematics@accentcolor}%
-	#2%
-}}
-\newcommand{\descell}[2][]{{{}%
-	\def\@mathematics@accentcolor{\accentcolour}%
-	\setkeys{mathematics}{#1}%
-	\color{\@mathematics@accentcolor}%
-	\text{\setstretch{1}\footnotesize\alert{\makecell{#2}}}%
-{}}}
-\newcommand{\cunderset}[3][\accentcolour]{{}{\color{#1}%
-	\underset{#2}{{\color{black}#3}}
-}{}}
-\newcommand{\cunderbrace}[3][\accentcolour]{{}{\color{#1}%
-	\underbrace{\color{black}{#3}}_{#2}%
-}{}}
-\newcommand{\coverset}[3][\accentcolour]{{}{\color{#1}%
-	\overset{#2}{\color{black}{#3}}%
-}{}}
-\newcommand{\coverbrace}[3][\accentcolour]{{}{\color{#1}%
-	\overbrace{\color{black}{#3}}^{#2}%
-}{}}
-\newcommand{\ccancelto}[3][\accentcolour]{{}{\color{#1}%
-	\cancelto{#2}{\color{black}{#3}}%
-}{}}
-\newcommand{\ccancel}[2][\accentcolour]{{}{\color{#1}%
-	\cancel{\color{black}{#2}}%
-}{}}
+        %% Colour settings
+        \providecommand{\accentcolour}{black}
+        \define@key{mathematics}{color}[\accentcolour]{
+            \def\@mathematics@accentcolor{#1}
+        }
+        \define@key{mathematics}{cancelto}[]{
+            \def\@mathematics@cancelto{#1}
+        }
+        \define@key{mathematics}{to}[]{
+            \def\@mathematics@cancelto{#1}
+        }
 
-%% Vector
-\RequirePackage{iftex}
-\RequirePackage{contour}
-\let\vvec\vec
-\newcommand{\vb}[1]{%
-	\ifXeTeX
-		\mathbfup{#1}%
-	\else
-		\boldsymbol{#1}%
-	\fi
-}
-\newcommand{\mxb}[1]{%
-	\ifXeTeX
-		\mathbfit{#1}%
-	\else
-		\boldsymbol{#1}%
-	\fi
-}
-\newcommand{\mx}[1]{\mxb{#1}}
+        \newcommand{\des}[2][]{{{}%
+                \def\@mathematics@accentcolor{\accentcolour}%
+                \setkeys{mathematics}{#1}%
+                \color{\@mathematics@accentcolor}%
+                \text{#2}%
+        {}}}
+        \newcommand{\desmath}[2][]{{%
+                \def\@mathematics@accentcolor{\accentcolour}%
+                \setkeys{mathematics}{#1}%
+                \color{\@mathematics@accentcolor}%
+                #2%
+        }}
+        \newcommand{\descell}[2][]{{{}%
+                \def\@mathematics@accentcolor{\accentcolour}%
+                \setkeys{mathematics}{#1}%
+                \color{\@mathematics@accentcolor}%
+                \text{\setstretch{1}\footnotesize\alert{\makecell{#2}}}%
+        {}}}
+        \newcommand{\cunderset}[3][\accentcolour]{{}{\color{#1}%
+                \underset{#2}{{\color{black}#3}}
+        }{}}
+        \newcommand{\cunderbrace}[3][\accentcolour]{{}{\color{#1}%
+                \underbrace{\color{black}{#3}}_{#2}%
+        }{}}
+        \newcommand{\coverset}[3][\accentcolour]{{}{\color{#1}%
+                \overset{#2}{\color{black}{#3}}%
+        }{}}
+        \newcommand{\coverbrace}[3][\accentcolour]{{}{\color{#1}%
+                \overbrace{\color{black}{#3}}^{#2}%
+        }{}}
+        \newcommand{\ccancelto}[3][\accentcolour]{{}{\color{#1}%
+                \cancelto{#2}{\color{black}{#3}}%
+        }{}}
+        \newcommand{\ccancel}[2][\accentcolour]{{}{\color{#1}%
+                \cancel{\color{black}{#2}}%
+        }{}}
 
-\let\nnabla\nabla
-\renewcommand{\nabla}{\vb{\nnabla}}
+        %% Vector
+        \RequirePackage{contour}
+        \let\vvec\vec
 
-\contourlength{\@document@linewidth@thin}
+        \newcommand{\@mathematics@vb}[1]{\mathbf{#1}}
+        \newcommand{\@mathematics@mxb}[1]{\boldsymbol{#1}}
+        \newcommand{\vb}[1]{\@mathematics@vb{#1}}
+        \newcommand{\mxb}[1]{\@mathematics@mxb{#1}}
+        \newcommand{\mx}[1]{\mxb{#1}}
 
-\newlength{\@mathematics@underbar@margin}
-\newlength{\@mathematics@underbar@depth}
-\newlength{\@mathematics@underbar@space}
-\setlength{\@mathematics@underbar@margin}{0.3ex}
-\setlength{\@mathematics@underbar@depth}{-0.3ex}
-\setlength{\@mathematics@underbar@space}{0.1ex}
-\newcommand{\vl}[1]{{%
-	\tikz[baseline=(vec.base)]{%
-		\node[inner sep=0] (vec) {\phantom{$#1$}};
-		\draw[thin] ([xshift=\@mathematics@underbar@margin, yshift=\@mathematics@underbar@depth]vec.base west) 
-			-- ([xshift=-\@mathematics@underbar@margin, yshift=\@mathematics@underbar@depth]vec.base east);
-		\node[inner sep=0] () {\contour{white}{$#1$}};
-	}}
-}
-\newcommand{\vll}[1]{{%
-	\tikz[baseline=(vec.base)]{%
-		\node[inner sep=0] (vec) {\phantom{$#1$}};
-		\draw[thin] ([xshift=\@mathematics@underbar@margin, yshift=\@mathematics@underbar@depth+\@mathematics@underbar@space]vec.base west) -- 
-			([xshift=-\@mathematics@underbar@margin, yshift=\@mathematics@underbar@depth+\@mathematics@underbar@space]vec.base east);
-		\draw[thin] ([xshift=\@mathematics@underbar@margin, yshift=\@mathematics@underbar@depth-\@mathematics@underbar@space]vec.base west) -- 
-			([xshift=-\@mathematics@underbar@margin, yshift=\@mathematics@underbar@depth-\@mathematics@underbar@space]vec.base east);
-		\node[inner sep=0] () {\contour{white}{$#1$}};
-	}}
-}
+        \AddToHook{begindocument/before}{%
+            \@ifpackageloaded{unicode-math}{%
+                \renewcommand{\@mathematics@vb}[1]{\symbfup{#1}}%
+                \renewcommand{\@mathematics@mxb}[1]{\symbfit{#1}}%
+            }{%
+                \providecommand{\hmmax}{0}%
+                \RequirePackage{bm}%
+                \renewcommand{\@mathematics@vb}[1]{\bm{\mathrm{#1}}}%
+                \renewcommand{\@mathematics@mxb}[1]{\bm{#1}}%
+            }%
+        }
 
-\newcommand{\avec}[1]{{\left\langle{#1}\right\rangle}}
+        % \let\nnabla\nabla
+        % \renewcommand{\nabla}{%
+        %     \ifx\@document@fontfamily\@empty
+        %         \boldsymbol{\nnabla}%
+        %     \else
+        %         \ifdefstring{\@document@fontfamily}{kp}{%
+        %             \mathbf{\nnabla}%
+        %         }{%
+        %             \ifdefstring{\@document@fontfamily}{cm}{%
+        %                 \mathbf{\nnabla}%
+        %             }{%
+        %                 \boldsymbol{\nnabla}%
+        %             }%
+        %         }%
+        %     \fi
+        % }
 
-\define@key{mathematics}{british}[]{
-	\def\@mathematics@vector{underline}
-}
-\define@key{mathematics}{fleqn}[]{
-	\@mathematics@fleqntrue
-}
-\define@key{mathematics}{align}[]{
-	\ifstrequal{#1}{left}{\@mathematics@fleqntrue}{}
-	\ifstrequal{#1}{center}{\@mathematics@fleqnfalse}{}
-}
-\define@key{mathematics}{vector}[]{
-	\def\@mathematics@vector{#1}
-	\ifstrequal{#1}{british}{\def\@mathematics@vector{underline}}{}
-}
-\define@key{mathematics}{reset}[]{
-	\@mathematics@fleqntrue
-	\@mathematics@boldvectortrue
-}
+        \contourlength{\@document@linewidth@thin}
 
-\def\@mathematics@update@alignment{
-	\if@mathematics@fleqn
-		\mathleft
-	\else
-		\mathcenter
-	\fi
-}
-\@mathematics@update@alignment
+        \newlength{\@mathematics@underbar@margin}
+        \newlength{\@mathematics@underbar@depth}
+        \newlength{\@mathematics@underbar@space}
+        \setlength{\@mathematics@underbar@margin}{0.3ex}
+        \setlength{\@mathematics@underbar@depth}{-0.3ex}
+        \setlength{\@mathematics@underbar@space}{0.1ex}
+        \newcommand{\vl}[1]{{%
+                \tikz[baseline=(vec.base)]{%
+                    \node[inner sep=0] (vec) {\phantom{$#1$}};
+                    \draw[thin] ([xshift=\@mathematics@underbar@margin, yshift=\@mathematics@underbar@depth]vec.base west)
+                    -- ([xshift=-\@mathematics@underbar@margin, yshift=\@mathematics@underbar@depth]vec.base east);
+                    \node[inner sep=0] () {\contour{white}{$#1$}};
+            }}
+        }
+        \newcommand{\vll}[1]{{%
+                \tikz[baseline=(vec.base)]{%
+                    \node[inner sep=0] (vec) {\phantom{$#1$}};
+                    \draw[thin] ([xshift=\@mathematics@underbar@margin, yshift=\@mathematics@underbar@depth+\@mathematics@underbar@space]vec.base west) --
+                    ([xshift=-\@mathematics@underbar@margin, yshift=\@mathematics@underbar@depth+\@mathematics@underbar@space]vec.base east);
+                    \draw[thin] ([xshift=\@mathematics@underbar@margin, yshift=\@mathematics@underbar@depth-\@mathematics@underbar@space]vec.base west) --
+                    ([xshift=-\@mathematics@underbar@margin, yshift=\@mathematics@underbar@depth-\@mathematics@underbar@space]vec.base east);
+                    \node[inner sep=0] () {\contour{white}{$#1$}};
+            }}
+        }
 
-\def\@mathematics@update@vector{
-	\ifx\@mathematics@vector\@mathematics@vector@bold
-		\renewcommand{\vec}[1]{\vb{##1}}
-		\renewcommand{\mx}[1]{\mxb{##1}}
-		\renewcommand{\nabla}{\vb{\nnabla}}
-	\fi
-	\ifx\@mathematics@vector\@mathematics@vector@arrow
-		\let\vec\vvec
-		\renewcommand{\mx}[1]{##1}
-		\renewcommand{\nabla}{\vvec{\nnabla}}
-	\fi
-	\ifx\@mathematics@vector\@mathematics@vector@underline
-		% \let\vvec\vec
-		\renewcommand{\vec}[1]{\vl{##1}}
-		\renewcommand{\mx}[1]{\vll{##1}}
-		\renewcommand{\nabla}{{\nnabla}}
-	\fi
-}
-\@mathematics@update@vector
+        \newcommand{\avec}[1]{{\left\langle{#1}\right\rangle}}
 
-\newcommand{\mathematics}[1]{
-	\setkeys{mathematics}{#1}
-	\@mathematics@update@alignment
-	\@mathematics@update@vector
-}
+        \define@key{mathematics}{british}[]{
+            \def\@mathematics@vector{underline}
+        }
+        \define@key{mathematics}{fleqn}[]{
+            \@mathematics@fleqntrue
+        }
+        \define@key{mathematics}{align}[]{
+            \ifstrequal{#1}{left}{\@mathematics@fleqntrue}{}
+            \ifstrequal{#1}{center}{\@mathematics@fleqnfalse}{}
+        }
+        \define@key{mathematics}{vector}[]{
+            \def\@mathematics@vector{#1}
+            \ifstrequal{#1}{british}{\def\@mathematics@vector{underline}}{}
+        }
+        \define@key{mathematics}{reset}[]{
+            \@mathematics@fleqntrue
+            \@mathematics@boldvectortrue
+        }
 
-\input{mathematics-symbols.def}
+        \def\@mathematics@update@alignment{
+            \if@mathematics@fleqn
+            \mathleft%
+            \else
+            \mathcenter%
+            \fi
+        }
+        \@mathematics@update@alignment
+
+        \def\@mathematics@update@vector{
+            \ifx\@mathematics@vector\@mathematics@vector@bold
+            \renewcommand{\vec}[1]{\vb{##1}}
+            \renewcommand{\mx}[1]{\mxb{##1}}
+            % \renewcommand{\nabla}{\vb{\nabla}}
+            \fi
+            \ifx\@mathematics@vector\@mathematics@vector@arrow
+            \let\vec\vvec%
+            \renewcommand{\mx}[1]{##1}
+            % \renewcommand{\nabla}{\vvec{\nabla}}
+            \fi
+            \ifx\@mathematics@vector\@mathematics@vector@underline
+            % \let\vvec\vec
+            \renewcommand{\vec}[1]{\vl{##1}}
+            \renewcommand{\mx}[1]{\vll{##1}}
+            % \renewcommand{\nabla}{{\nabla}}
+            \fi
+        }
+        \@mathematics@update@vector
+
+        \newcommand{\mathematics}[1]{
+            \setkeys{mathematics}{#1}
+            \@mathematics@update@alignment
+            \@mathematics@update@vector
+        }
+
+        \input{mathematics-symbols.def}

@@ -1,105 +1,105 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesFile{mathematics-symbols.def}[2024/02/20]
 
-
 % Unit vectors
 \newcommand{\xhat}{
     \ifx\@mathematics@vector\@mathematics@vector@bold
-        \hat{\vb{x}}
+    \hat{\vb{x}}
     \else
-        \hat{x}
+    \hat{x}
     \fi
 }
 \newcommand{\yhat}{
     \ifx\@mathematics@vector\@mathematics@vector@bold
-        \hat{\vb{y}}
+    \hat{\vb{y}}
     \else
-        \hat{y}
+    \hat{y}
     \fi
 }
 \newcommand{\zhat}{
     \ifx\@mathematics@vector\@mathematics@vector@bold
-        \hat{\vb{z}}
+    \hat{\vb{z}}
     \else
-        \hat{z}
+    \hat{z}
     \fi
 }
 \newcommand{\ihat}{
     \ifx\@mathematics@vector\@mathematics@vector@bold
-        \hat{\textbf{\ii}}
+    \hat{\textbf{\ii}}
     \else
-        \hat{\imath}
+    \hat{\imath}
     \fi
 }
 \newcommand{\jhat}{
     \ifx\@mathematics@vector\@mathematics@vector@bold
-        \hat{\textbf{\j}}
+    \hat{\textbf{\j}}
     \else
-        \hat{\jmath}
+    \hat{\jmath}
     \fi
 }
 \newcommand{\khat}{
     \ifx\@mathematics@vector\@mathematics@vector@bold
-        \hat{\vb{k}}
+    \hat{\vb{k}}
     \else
-        \hat{k}
+    \hat{k}
     \fi
 }
 \newcommand{\nhat}{
     \ifx\@mathematics@vector\@mathematics@vector@bold
-        \hat{\vb{n}}
+    \hat{\vb{n}}
     \else
-        \hat{n}
+    \hat{n}
     \fi
 }
 \newcommand{\shat}{
     \ifx\@mathematics@vector\@mathematics@vector@bold
-        \hat{\vb{s}}
+    \hat{\vb{s}}
     \else
-        \hat{s}
+    \hat{s}
     \fi
 }
 \newcommand{\rhat}{
     \ifx\@mathematics@vector\@mathematics@vector@bold
-        \hat{\vb{r}}
+    \hat{\vb{r}}
     \else
-        \hat{r}
+    \hat{r}
     \fi
 }
 \newcommand{\that}{
     \ifx\@mathematics@vector\@mathematics@vector@bold
-        \hat{\vb{t}}
+    \hat{\vb{t}}
     \else
-        \hat{t}
+    \hat{t}
     \fi
 }
 \newcommand{\Rhat}{
     \ifx\@mathematics@vector\@mathematics@vector@bold
-        \hat{\vb{R}}
+    \hat{\vb{R}}
     \else
-        \hat{R}
+    \hat{R}
     \fi
 }
 \newcommand{\lambdahat}{
     \ifx\@mathematics@vector\@mathematics@vector@bold
-        \hat{\vb{\lambda}}
+    \hat{\vb{\lambda}}
     \else
-        \hat{\lambda}
+    \hat{\lambda}
     \fi
 }
 \newcommand{\thetahat}{
     \ifx\@mathematics@vector\@mathematics@vector@bold
-        \hat{\vb{\theta}}
+    \hat{\vb{\theta}}
     \else
-        \hat{\theta}
+    \hat{\theta}
     \fi
 }
 \newcommand{\phihat}{
     \ifx\@mathematics@vector\@mathematics@vector@bold
-        \hat{\vb{\phi}}
-    \else
-        \hat{\phi}
-    \fi
+    \hat{\vb{\phi}}\else\hat{\phi}\fi
+}
+\newcommand{\varphihat}{
+    \ifx\@mathematics@vector\@mathematics@vector@bold
+    \hat{\vb{\varphi}}\else\hat{\varphi}\fi
 }
 
 % Differential operators
@@ -153,17 +153,17 @@
 \DeclareMathOperator{\gm}{gm}
 
 % Number sets
-\let\Re\undefined
-\let\Im\undefined
 \DeclareMathOperator{\Nbb}{\mathbb{N}}
 \DeclareMathOperator{\Zbb}{\mathbb{Z}}
 \DeclareMathOperator{\Qbb}{\mathbb{Q}}
 \DeclareMathOperator{\Rbb}{\mathbb{R}}
 \DeclareMathOperator{\Cbb}{\mathbb{C}}
-% \DeclareMathOperator{\Re}{Re}
-% \DeclareMathOperator{\Im}{Im}
-\newcommand{\Re}{\mathop{\mathrm{Re}}}
-\newcommand{\Im}{\mathop{\mathrm{Im}}}
+\AtBeginDocument{%
+    \let\Re\undefined
+    \let\Im\undefined
+    \newcommand{\Re}{\mathop{\mathrm{Re}}}%
+    \newcommand{\Im}{\mathop{\mathrm{Im}}}%
+}
 \DeclareMathOperator{\sgn}{sgn}
 
 % Statistics

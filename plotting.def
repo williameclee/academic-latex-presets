@@ -99,3 +99,16 @@
 		\def#3{0}%
 	\fi
 }
+
+% Random line styles
+% \tikzset{
+% 	subduction/.style={
+% 		decoration={
+% 			markings,
+% 			mark=between positions 0.1 and 0.9 step 18pt with {
+% 				\fill (0,0) -- ++(3pt,-6pt) -- ++(3pt,6pt);
+% 			}
+% 		},
+% 		postaction={decorate}
+% 	}
+% };

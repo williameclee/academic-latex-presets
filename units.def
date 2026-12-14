@@ -24,6 +24,10 @@
 \newcommand{\AU}[1][]{\@unit@astronomicalunit\ifx\relax#1\relax\else^{#1}\fi}
 \DeclareMathOperator{\@unit@parsec}{pc}
 \newcommand{\pc}[1][]{\@unit@parsec\ifx\relax#1\relax\else^{#1}\fi}
+\DeclareMathOperator{\@unit@inch}{in}
+\newcommand{\inch}[1][]{\@unit@inch\ifx\relax#1\relax\else^{#1}\fi}
+\DeclareMathOperator{\@unit@foot}{ft}
+\newcommand{\foot}[1][]{\@unit@foot\ifx\relax#1\relax\else^{#1}\fi}
 
 % Volume
 \let\L\undefined%
@@ -33,6 +37,26 @@
 \newcommand{\mL}[1][]{\@unit@mL\ifx\relax#1\relax\else^{#1}\fi}
 \DeclareMathOperator{\@unit@ppmv}{ppmv}
 \newcommand{\ppmv}[1][]{\@unit@ppmv\ifx\relax#1\relax\else^{#1}\fi}
+
+% Oil and gas
+\DeclareMathOperator{\@unit@cubicfoot}{cf}
+\newcommand{\cft}[1][]{\@unit@cubicfoot\ifx\relax#1\relax\else^{#1}\fi}
+\DeclareMathOperator{\@unit@millioncubicfoot}{MMcf}
+\newcommand{\MMcf}[1][]{\@unit@millioncubicfoot\ifx\relax#1\relax\else^{#1}\fi}
+\DeclareMathOperator{\@unit@barrel}{bbl}
+\newcommand{\bbl}[1][]{\@unit@barrel\ifx\relax#1\relax\else^{#1}\fi}
+\DeclareMathOperator{\@unit@barrelsofoilequivalent}{BOE}
+\newcommand{\BOE}[1][]{\@unit@barrelsofoilequivalent\ifx\relax#1\relax\else^{#1}\fi}
+\DeclareMathOperator{\@unit@darcy}{D}
+\newcommand{\D}[1][]{\@unit@darcy\ifx\relax#1\relax\else^{#1}\fi}
+\DeclareMathOperator{\@unit@milliDarcy}{mD}
+\newcommand{\mD}[1][]{\@unit@milliDarcy\ifx\relax#1\relax\else^{#1}\fi}
+
+%% Ocean
+\DeclareMathOperator{\@unit@Sverdrup}{Sv}
+\newcommand{\Sv}[1][]{\@unit@Sverdrup\ifx\relax#1\relax\else^{#1}\fi}
+\DeclareMathOperator{\@unit@practicalsalinity}{psu}
+\newcommand{\psu}[1][]{\@unit@practicalsalinity\ifx\relax#1\relax\else^{#1}\fi}
 
 % Mass
 \DeclareMathOperator{\@unit@kg}{kg}
@@ -45,14 +69,16 @@
 \newcommand{\ppm}[1][]{\@unit@ppm\ifx\relax#1\relax\else^{#1}\fi}
 \DeclareMathOperator{\@unit@ppb}{ppb}
 \newcommand{\ppb}[1][]{\@unit@ppb\ifx\relax#1\relax\else^{#1}\fi}
-\DeclareMathOperator{\@unit@Gt}{Gt}
-\newcommand{\GT}[1][]{\@unit@Gt\ifx\relax#1\relax\else^{#1}\fi}
+\DeclareMathOperator{\@unit@gigaton}{Gt}
+\newcommand{\GT}[1][]{\@unit@gigaton\ifx\relax#1\relax\else^{#1}\fi}
 
 % Weight
 \DeclareMathOperator{\@unit@kgw}{kgw}
 \newcommand{\kgw}[1][]{\@unit@kgw\ifx\relax#1\relax\else^{#1}\fi}
 \DeclareMathOperator{\@unit@gw}{gw}
 \newcommand{\gw}[1][]{\@unit@gw\ifx\relax#1\relax\else^{#1}\fi}
+\DeclareMathOperator{\@unit@pound}{lb}
+\newcommand{\lb}[1][]{\@unit@pound\ifx\relax#1\relax\else^{#1}\fi}
 \DeclareMathOperator{\@unit@weight}{wt}
 \newcommand{\wt}{\@unit@weight}
 
@@ -173,6 +199,16 @@
 \newcommand{\W}[1][]{\@unit@watt\ifx\relax#1\relax\else^{#1}\fi}
 \DeclareMathOperator{\@unit@milliwatt}{mW}
 \newcommand{\mW}[1][]{\@unit@milliwatt\ifx\relax#1\relax\else^{#1}\fi}
+\DeclareMathOperator{\@unit@watthour}{Wh}
+\newcommand{\Wh}[1][]{\@unit@watthour\ifx\relax#1\relax\else^{#1}\fi}
+\DeclareMathOperator{\@unit@kilowatthour}{kWh}
+\newcommand{\kWh}[1][]{\@unit@kilowatthour\ifx\relax#1\relax\else^{#1}\fi}
+\DeclareMathOperator{\@unit@megawatthour}{MWh}
+\newcommand{\MWh}[1][]{\@unit@megawatthour\ifx\relax#1\relax\else^{#1}\fi}
+\DeclareMathOperator{\@unit@terawatthour}{TWh}
+\newcommand{\TWh}[1][]{\@unit@terawatthour\ifx\relax#1\relax\else^{#1}\fi}
+\DeclareMathOperator{\@unit@quads}{Q}
+\newcommand{\quads}[1][]{\@unit@quads\ifx\relax#1\relax\else^{#1}\fi}
 
 % Frequency
 \DeclareMathOperator{\mph}{mph}
