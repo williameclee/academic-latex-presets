@@ -5,16 +5,16 @@
 
 % Page sizes
 \ifdefstring{\@document@aspectratio}{wide}{
-	\geometry{
-		paperwidth=1920pt,
-		paperheight=1080pt,
-	}
+    \geometry{
+        paperwidth=1920pt,
+        paperheight=1080pt,
+    }
 }{}
 \ifdefstring{\@document@aspectratio}{standard}{
-	\geometry{
-		paperwidth=1024pt,
-		paperheight=768pt,
-	}
+    \geometry{
+        paperwidth=1024pt,
+        paperheight=768pt,
+    }
 }{}
 
 % grid
@@ -22,20 +22,20 @@
 \newlength{\@document@grid}
 \setlength{\@document@grid}{60pt}
 \TPGrid
-	{\numexpr \paperwidth/\@document@grid\relax}
-	{\numexpr \paperheight/\@document@grid\relax}
+{\numexpr \paperwidth/\@document@grid\relax}
+{\numexpr \paperheight/\@document@grid\relax}
 \setlength{\TPHorizModule}{\@document@grid}
 \setlength{\TPVertModule}{\@document@grid}
 
-\newlength{\@document@margin} 
+\newlength{\@document@margin}
 \setlength{\@document@margin}{2\TPHorizModule}
 
 \setbeamersize{
-	text margin left=\@document@margin, 
-	text margin right=\@document@margin,
+    text margin left=\@document@margin,
+    text margin right=\@document@margin,
 }
 
-\newlength{\boxmargin} 
+\newlength{\boxmargin}
 \setlength{\boxmargin}{16pt}
 \setlength{\jot}{\boxmargin}
 
@@ -51,19 +51,19 @@
 
 % draft mode: grid
 % \if@document@draft
-% 	\usepackage[absolute,overlay]{textpos}
-% 	\usepackage[texcoord, grid, grid unit=pt, gridcolor=blue!75,subgridcolor=green!75]{eso-pic}
-% 	\gridSetup{1pt}{1}{24}{120}{0}
+%     \usepackage[absolute,overlay]{textpos}
+%     \usepackage[texcoord, grid, grid unit=pt, gridcolor=blue!75,subgridcolor=green!75]{eso-pic}
+%     \gridSetup{1pt}{1}{24}{120}{0}
 % \else
-% 	\usepackage[absolute,overlay]{textpos}
-% 	\usepackage[texcoord]{eso-pic}
+%     \usepackage[absolute,overlay]{textpos}
+%     \usepackage[texcoord]{eso-pic}
 % \fi
 % \AtBeginDocument{%
-% 	\ifESO@texcoord
-% 		\def\ESO@yoffsetI{\z@}\def\ESO@yoffsetII{-\paperheight}%
-% 		\edef\ESO@griddeltaY{-\ESO@griddelta}\edef\ESO@gridDeltaY{-\ESO@gridDelta}%
-% 	\else
-% 		\def\ESO@yoffsetI{-\paperheight}\def\ESO@yoffsetII{\z@}%
-% 		\edef\ESO@griddeltaY{\ESO@griddelta}\edef\ESO@gridDeltaY{\ESO@gridDelta}%
-% 	\fi
+%     \ifESO@texcoord
+%         \def\ESO@yoffsetI{\z@}\def\ESO@yoffsetII{-\paperheight}%
+%         \edef\ESO@griddeltaY{-\ESO@griddelta}\edef\ESO@gridDeltaY{-\ESO@gridDelta}%
+%     \else
+%         \def\ESO@yoffsetI{-\paperheight}\def\ESO@yoffsetII{\z@}%
+%         \edef\ESO@griddeltaY{\ESO@griddelta}\edef\ESO@gridDeltaY{\ESO@gridDelta}%
+%     \fi
 % }

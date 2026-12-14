@@ -1,0 +1,167 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesFile{keynote-info.def}[2023/12/19]
+
+\RequirePackage{xstring, listofitems}
+
+\newcommand{\initials}[1]{%
+    \renewcommand{\inst}[1]{}%
+    \setsepchar{,}%
+    \ignoreemptyitems%
+    \readlist*\fullname{#1}%
+    \ifnum\fullnamelen=1
+    \setsepchar{ }%
+    \ignoreemptyitems%
+    \readlist*\fullname{#1}%
+    \fullname[\fullnamelen],%
+    \foreachitem\name\in\fullname{%
+        \ifnum\namecnt=\fullnamelen
+        \else
+        \setsepchar{-}%
+        \ignoreemptyitems%
+        \readlist*\name@list\name%
+        \def\initial{%
+            \foreachitem\character\in\name@list{%
+                \StrChar{\character}{1}.%
+                \ifnum\charactercnt=\name@listlen
+                \else
+                -%
+                \fi
+            }%
+        }%
+        ~\initial%
+        \fi
+    }%
+    \else
+    \fullname[1],%
+    \foreachitem\firstname\in\fullname{%
+        \ifnum\firstnamecnt=2
+        \setsepchar{ }%
+        \ignoreemptyitems%
+        \readlist*\firstname@list{\firstname}%
+        \foreachitem\name\in\firstname@list{%
+            \setsepchar{-}%
+            \ignoreemptyitems%
+            \readlist*\name@list\name%
+            \def\initial{%
+                \foreachitem\character\in\name@list{%
+                    \StrChar{\character}{1}.%
+                    \ifnum\charactercnt=\name@listlen
+                    \else
+                    -%
+                    \fi
+                }%
+            }%
+            ~\initial%
+        }%
+        \fi
+    }%
+    \fi
+}
+
+% title
+\let\title\undefined
+\def\@info@title{Title}
+\def\@info@title@short{Title}
+\newcommand{\title}[2][]{
+    \def\@info@title{#2}
+    \ifx\relax#1\relax
+    \def\@info@title@short{#2}
+    \else
+    \def\@info@title@short{#1}
+    \fi
+}
+
+% subtitle
+\let\subtitle\undefined
+\def\@info@subtitle@default{Subtitle}
+\def\@info@subtitle{\@info@subtitle@default}
+\newcommand{\subtitle}[1]{
+    \def\@info@subtitle{#1}
+}
+
+% author
+\let\author\undefined
+\def\@info@author@default{Author}
+\def\@info@author{\@info@author@default}
+\def\@info@author@short{\@info@author@default}
+\def\@info@author@title{author}
+\newcommand{\author}[2][]{
+    \setsepchar{;}
+    \ignoreemptyitems
+    \readlist*\@info@author{#2}
+    \ifx\relax#1\relax
+    \def\@info@author@short{%
+        \foreachitem\@info@author@item\in\@info@author{%
+            \ifnum\@info@author@itemcnt=1
+            \initials{\@info@author@item}%
+            \else
+            \ifnum\@info@author@itemcnt=\@info@authorlen
+            , \& \initials{\@info@author@item}%
+            \else
+            , \initials{\@info@author@item}%
+            \fi
+            \fi
+        }%
+    }
+    \else
+    \def\@info@author@short{#1}
+    \fi
+}
+
+\RequirePackage{xstring}
+
+\newcommand{\abbrevate}[1]{%
+    \setsepchar{ }
+    \ignoreemptyitems
+    \readlist*\fullname{#1}
+    \fullname[\fullnamelen],%
+    \foreachitem\name\in\fullname{%
+        \ifnum\namecnt=\fullnamelen
+        \else
+        \setsepchar{-}%
+        \ignoreemptyitems%
+        \readlist*\name@list\name%
+        \def\initial{%
+            \foreachitem\character\in\name@list{%
+                \StrChar{\character}{1}.%
+                \ifnum\charactercnt=\name@listlen
+                \else
+                -%
+                \fi
+            }%
+        }%
+        ~\initial%
+        \fi
+    }
+}
+
+% update note
+\let\updatenote\undefined
+\def\@info@updatenote@title{updated}
+\def\@info@updatenote@default{\today}
+\def\@info@updatenote{\@info@updatenote@default}
+\def\@info@updatenote@short{\@info@updatenote@default}
+\newcommand{\updatenote}[2][]{
+    \def\@info@updatenote{#2}
+    \ifx\relax#1\relax
+    \def\@info@updatenote@short{#2}
+    \else
+    \def\@info@updatenote@short{#1}
+    \fi
+}
+
+% institute
+\let\institute\undefined
+\let\@info@institute\undefined
+\newif\if@info@institute
+\@info@institutefalse
+\newcommand{\institute}[1]{
+    \@info@institutetrue
+    \setsepchar{;}
+    \ignoreemptyitems
+    \readlist*\@info@institute{#1}
+}
+\let\inst\undefined
+\newcommand{\inst}[1]{%
+    \textsuperscript{#1}%
+}
