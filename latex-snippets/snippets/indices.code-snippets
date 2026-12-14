@@ -49,6 +49,13 @@
 		],
 		"description": "insert glossary (user 1)"
 	},
+	"glossary (display variant)": {
+		"prefix": ["\\glslink{}"],
+		"body": [
+			"\\glslink{${2:glossary}}{${1:${TM_SELECTED_TEXT}}}"
+		],
+		"description": "insert glossary that displays a different variant"
+	},
 	// Bibliography
 	"parencite": {
 		"prefix": ["\\parencite{}"],

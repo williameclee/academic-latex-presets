@@ -200,6 +200,15 @@
         ],
         "description": "φ-hat unit vector"
     },
+    "varphihat": {
+        "prefix": [
+            "\\varphihat"
+        ],
+        "body": [
+            "\\varphihat"
+        ],
+        "description": "φ-hat unit vector"
+    },
     // Differentials
     "diff": {
         "prefix": [

@@ -95,15 +95,6 @@
 				}
 			},
 			{
-				"key": "alt+shift+f",
-				"command": "editor.action.insertSnippet",
-				"when": "editorTextFocus && editorLangId == latex",
-				"args": {
-					"langId": "latex",
-					"name": "figure"
-				}
-			},
-			{
 				"key": "ctrl+shift+b",
 				"command": "editor.action.insertSnippet",
 				"when": "editorTextFocus && editorLangId == latex",
