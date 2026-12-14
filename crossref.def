@@ -4,76 +4,77 @@
 \RequirePackage{listofitems}
 
 \providecommand{\@crossref@sep}{,}
-\providecommand{\@crossref@sepspace}{\ }
-\providecommand{\@crossref@sepfinal}{\ \&}
+\providecommand{\@crossref@sepspace}{~}
+\providecommand{\@crossref@sepfinal}{~\&}
 
 \newcommand{\readreflist}[1]{%
-	\let\refstring\undefined%
-	\newcommand{\refstring}{#1}%
-	\readlist*\reflist{\refstring}%
+    \let\refstring\undefined%
+    \newcommand{\refstring}{#1}%
+    \readlist*\reflist{\refstring}%
 }
 \newcommand{\multiref}[1]{%
-	\foreachitem\x\in#1[]{%
-		\ifnum\xcnt=1\else\ifnum\xcnt=\listlen#1[]\@crossref@sepfinal\else\@crossref@sep\fi\@crossref@sepspace\fi\protect\ref{\x}%
-	}%
+    \foreachitem\x\in#1[]{%
+        \ifnum\xcnt=1\else\ifnum\xcnt=\listlen#1[]\@crossref@sepfinal\else\@crossref@sep\fi\@crossref@sepspace\fi\protect\ref{\x}%
+    }%
 }
 \newcommand{\multieqref}[1]{%
-	\foreachitem\x\in#1[]{%
-		\ifnum\xcnt=1\else\ifnum\xcnt=\listlen#1[]\@crossref@sepfinal\else\@crossref@sep\fi\@crossref@sepspace\fi(\protect\ref{\x})%
-	}%
+    \foreachitem\x\in#1[]{%
+        \ifnum\xcnt=1\else\ifnum\xcnt=\listlen#1[]\@crossref@sepfinal\else\@crossref@sep\fi\@crossref@sepspace\fi(\protect\ref{\x})%
+    }%
 }
 % Equations
-\def\@crossref@eqprfx{Eq.}
-\def\@crossref@eqprfxpl{Eqs.}
+\def\@crossref@eqprfx{Equation}
+\def\@crossref@eqprfxpl{Equations}
 \renewcommand{\eqref}[1]{%
-	\readreflist{#1}%
-	\ifnum\listlen\reflist[]=1 %
-		\@crossref@eqprfx\@crossref@sepspace%
-	\else %
-		\@crossref@eqprfxpl\@crossref@sepspace%
-	\fi\multieqref{\reflist}%
+    \readreflist{#1}%
+    \ifnum\listlen\reflist[]=1 %
+    \@crossref@eqprfx\@crossref@sepspace%
+    \else %
+    \@crossref@eqprfxpl\@crossref@sepspace%
+    % \fi\multiref{\reflist}%
+    \fi\multieqref{\reflist}%
 }
 % Figures
-\def\@crossref@figprfx{Fig.}
-\def\@crossref@figprfxpl{Figs.}
+\def\@crossref@figprfx{Figure}
+\def\@crossref@figprfxpl{Figures}
 \newcommand{\figref}[1]{%
-	\readreflist{#1}%
-	\ifnum\listlen\reflist[]=1 %
-		\@crossref@figprfx\@crossref@sepspace%
-	\else %
-		\@crossref@figprfxpl\@crossref@sepspace%
-	\fi\multiref{\reflist}%
+    \readreflist{#1}%
+    \ifnum\listlen\reflist[]=1 %
+    \@crossref@figprfx\@crossref@sepspace%
+    \else %
+    \@crossref@figprfxpl\@crossref@sepspace%
+    \fi\multiref{\reflist}%
 }
 % Tables
 \def\@crossref@tblprfx{Table}
 \def\@crossref@tblprfxpl{Tables}
 \newcommand{\tblref}[1]{%
-	\readreflist{#1}%
-	\ifnum\listlen\reflist[]=1 %
-		\@crossref@tblprfx\@crossref@sepspace%
-	\else %
-		\@crossref@tblprfxpl\@crossref@sepspace%
-	\fi\multiref{\reflist}%
+    \readreflist{#1}%
+    \ifnum\listlen\reflist[]=1 %
+    \@crossref@tblprfx\@crossref@sepspace%
+    \else %
+    \@crossref@tblprfxpl\@crossref@sepspace%
+    \fi\multiref{\reflist}%
 }
 % Sections
-\def\@crossref@secprfx{Sec.}
-\def\@crossref@secprfxpl{Secs.}
+\def\@crossref@secprfx{Section}
+\def\@crossref@secprfxpl{Sections}
 \newcommand{\secref}[1]{%
-	\readreflist{#1}%
-	\ifnum\listlen\reflist[]=1%
-		\@crossref@secprfx\@crossref@sepspace%
-	\else%
-		\@crossref@secprfxpl\@crossref@sepspace%
-	\fi\multiref{\reflist}%
+    \readreflist{#1}%
+    \ifnum\listlen\reflist[]=1%
+    \@crossref@secprfx\@crossref@sepspace%
+    \else%
+    \@crossref@secprfxpl\@crossref@sepspace%
+    \fi\multiref{\reflist}%
 }
 % Theorems
 \newcommand{\thmref}[1]{%
-	\readreflist{#1}%
-	\@env@title{\reflist[1]}{\@crossref@ref@title}%
-	\ifnum\listlen\reflist[]=1%
-		\@crossref@ref@title\@crossref@sepspace%
-	\else%
-		\@crossref@ref@title%
-		s\@crossref@sepspace%
-	\fi\multiref{\reflist}%
+    \readreflist{#1}%
+    \@env@title{\reflist[1]}{\@crossref@ref@title}%
+    \ifnum\listlen\reflist[]=1%
+    \@crossref@ref@title\@crossref@sepspace%
+    \else%
+    \@crossref@ref@title%
+    s\@crossref@sepspace%
+    \fi\multiref{\reflist}%
 }

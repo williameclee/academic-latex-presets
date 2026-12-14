@@ -36,6 +36,10 @@
 
 % Citation
 \def\@document@citation{apa}
+\DeclareOption{numeric}{\def\@document@citation{numeric}
+	\PassOptionsToPackage{sorting=none}{biblatex}
+}
+
 
 % Subject-specific glossaries and variables
 \newif\if@subjects@active

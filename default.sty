@@ -58,17 +58,36 @@
 \setlist[itemizeM]{align=left, labelindent=0pt, labelwidth=*, labelsep=0.25\parindent}
 
 %% Citation settings
-\PassOptionsToPackage{style=\@document@citation, 
-	autocite=inline, hyperref=true
-}{biblatex}
-\RequirePackage{biblatex}
+\RequirePackage[autostyle]{csquotes}
+% Switch based on \@document@citation
+\ifdefstring{\@document@citation}{apa}{
+    \usepackage[natbibapa, doi]{apacite}
+    \bibliographystyle{custom-cite}
+    \setcitestyle{square} % Use square brackets for in-text citation
+    \NAT@longnamesfalse
+    % \newcommand{\doi}[1]{\url{https://doi.org/#1}}
+    \renewcommand{\doiprefix}{DOI:\penalty0{}}
+    \newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+    \AddToHook{begindocument/end}{%
+        \renewcommand{\APACrefYearMonthDay}[3]{{\BBOP}#1{\BBCP}}%
+    }
+}{}
+\ifdefstring{\@document@citation}{mla}{
+    \usepackage[style=mla]{biblatex}
+}{}
+
+% % BIBLATEX
+% \PassOptionsToPackage{style=\@document@citation,
+%     autocite=inline, hyperref=true, sortcites=true
+% }{biblatex}
+% \RequirePackage{biblatex}
 % \usepackage[style=\@document@citation, autocite=inline, hyperref=true]{biblatex}
-\DeclareFieldFormat{doi}{%
-	doi: \ifhyperref{\href{https://doi.org/#1}{\texttt{#1}}}{\texttt{#1}}%
-}
-\DeclareFieldFormat{url}{%
-	\ifhyperref{\href{#1}{\texttt{#1}}}{\texttt{#1}}%
-}
+% \DeclareFieldFormat{doi}{%
+%    doi: \ifhyperref{\href{https://doi.org/#1}{\texttt{#1}}}{\texttt{#1}}%
+% }
+% \DeclareFieldFormat{url}{%
+%    \ifhyperref{\href{#1}{\texttt{#1}}}{\texttt{#1}}%
+% }
 
 %% Header & footer settings
 \input{headerfooter.def}
@@ -90,6 +109,14 @@
 
 %% Cross-referencing
 \input{crossref.def}
+\appto\appendix{%
+    \numberwithin{equation}{section}%
+    \renewcommand\theequation{\Alph{section}\arabic{equation}}%
+    \numberwithin{figure}{section}%
+    \renewcommand\thefigure{\Alph{section}\arabic{figure}}%
+    \numberwithin{table}{section}%
+    \renewcommand\thetable{\Alph{section}\arabic{table}}%
+}
 
 %% Subject-specific glossaries and variables
 \if@subjects@active
