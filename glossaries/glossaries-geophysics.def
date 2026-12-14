@@ -1,0 +1,30 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesFile{glossaries-geophysics.def}[2026/05/09]
+
+\RequirePackage{glossaries-extra}
+\makeglossaries%
+
+\newglossaryentry{poroelasticity}{
+    name=poroelasticity,
+    description=
+}
+\newglossaryentry{Love number}{
+    name=Love number,
+    description=
+}
+\newglossaryentry{polar motion}{
+    name=polar motion,
+    description=
+}
+\newglossaryentry{pole tide}{
+    name=pole tide,
+    description=
+}
+
+% Geophysical/geodetic methods
+\newacronym[description={},]{GNSS}{GNSS}{global navigation satellite system}
+\newacronym[description={},]{lidar}{LiDAR}{light detection and ranging}
+\newacronym[description={},]{MT}{MT}{magnetotelluric}
+\newacronym[description={},]{SLR}{SLR}{satellite laser ranging}
+\newacronym[description={}, parent={Love number}]{load Love number}{LLN}{load Love number}
+\newacronym[description={}, parent={Love number}]{tidal Love number}{TLN}{tidal Love number}

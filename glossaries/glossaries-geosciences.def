@@ -1,716 +1,774 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesFile{glossaries-geosciences.def}[2024/02/20]
 
-
-\RequirePackage{glossaries-extra}
-\makeglossaries
+% \RequirePackage{glossaries-extra}
+\makeglossaries%
 
 \newglossaryentry{amorphous}{
-	name=amorphous,
-	description=
+    name=amorphous,
+    description=
 }
 \newglossaryentry{symmetry element}{
-	name=symmetry element,
-	description=
+    name=symmetry element,
+    description=
 }
 \newglossaryentry{symmetry operation}{
-	name=symmetry operation,
-	description=
+    name=symmetry operation,
+    description=
 }
 \newglossaryentry{pahoehoe lava}{
-	name=pahoehoe lava,
-	description=
+    name=pahoehoe lava,
+    description=
 }
 \newglossaryentry{crystalline}{
-	name=crystalline,
-	description=
+    name=crystalline,
+    description=
 }
 \newglossaryentry{microcrystalline}{
-	name=microcrystalline,
-	parent={crystalline},
-	description=
+    name=microcrystalline,
+    parent={crystalline},
+    description=
 }
 \newglossaryentry{cryptocrystalline}{
-	name=cryptocrystalline,
-	parent={crystalline},
-	description=
+    name=cryptocrystalline,
+    parent={crystalline},
+    description=
 }
 \newglossaryentry{spatter cone}{
-	name=spatter cone,
-	description=
+    name=spatter cone,
+    description=
 }
 \newglossaryentry{lava tube}{
-	name=lava tube,
-	description=
+    name=lava tube,
+    description=
 }
 \newglossaryentry{cinder}{
-	name=cinder,
-	description=
+    name=cinder,
+    description=
 }
 \newglossaryentry{lapilli}{
-	name=lapilli,
-	description=
+    name=lapilli,
+    description=
 }
 \newglossaryentry{block}{
-	name=block,
-	description=
+    name=block,
+    description=
 }
 \newglossaryentry{cinder cone}{
-	name=cinder cone,
-	description=
+    name=cinder cone,
+    description=
 }
 \newglossaryentry{lava dome}{
-	name=lava dome,
-	description=
+    name=lava dome,
+    description=
 }
 \newglossaryentry{mineral}{
-	name=mineral,
-	description=
+    name=mineral,
+    description=
 }
 \newglossaryentry{mineraloid}{
-	name=mineraloid,
-	description=
+    name=mineraloid,
+    description=
 }
 \newglossaryentry{hydatogenic mineral}{
-	name=hydatogenic mineral,
-	parent={mineral},
-	description=
+    name=hydatogenic mineral,
+    parent={mineral},
+    description=
 }
 \newglossaryentry{orthomagmatic stage}{
-	name=orthomagmatic stage,
-	description=
+    name=orthomagmatic stage,
+    description=
 }
 \newglossaryentry{pneumatolytic stage}{
-	name=pneumatolytic stage,
-	description=
+    name=pneumatolytic stage,
+    description=
 }
 \newglossaryentry{euhedral}{
-	name=euhedral,
-	description=
+    name=euhedral,
+    description=
 }
 \newglossaryentry{anhedral}{
-	name=anhedral,
-	description=
+    name=anhedral,
+    description=
 }
 \newglossaryentry{subhedral}{
-	name=subhedral,
-	description=
+    name=subhedral,
+    description=
 }
 \newglossaryentry{magmatic underplating}{
-	name=magmatic underplating,
-	description=
+    name=magmatic underplating,
+    description=
 }
 \newglossaryentry{frost wedging}{
-	name=frost wedging,
-	description=
+    name=frost wedging,
+    description=
 }
 \newglossaryentry{frost heaving}{
-	name=frost heaving,
-	description=
+    name=frost heaving,
+    description=
 }
 \newglossaryentry{hydrolysis}{
-	name=hydrolysis,
-	description=
+    name=hydrolysis,
+    description=
 }
 \newglossaryentry{halmyrolysis}{
-	name=halmyrolysis,
-	description=
+    name=halmyrolysis,
+    description=
 }
 \newglossaryentry{residual soil}{
-	name=residual soil,
-	description=
+    name=residual soil,
+    description=
 }
 \newglossaryentry{metasomatism}{
-	name=metasomatism,
-	description=
+    name=metasomatism,
+    description=
 }
 \newglossaryentry{aureole}{
-	name=aureole,
-	description=
+    name=aureole,
+    description=
 }
 \newglossaryentry{prograde metamorphism}{
-	name=prograde metamorphism,
-	description=
+    name=prograde metamorphism,
+    description=
 }
 \newglossaryentry{retrograde metamorphism}{
-	name=retrograde metamorphism,
-	description=
+    name=retrograde metamorphism,
+    description=
 }
 \newglossaryentry{schistose}{
-	name=schistose,
-	description=
+    name=schistose,
+    description=
 }
 \newglossaryentry{melange}{
-	name=melange,
-	description=
+    name=melange,
+    description=
 }
 \newglossaryentry{porphyroblast}{
-	name=porphyroblast,
-	description=
+    name=porphyroblast,
+    description=
 }
 \newglossaryentry{poikiloblast}{
-	name=poikiloblast,
-	description=
+    name=poikiloblast,
+    description=
 }
 \newglossaryentry{enterolithic structure}{
-	name=enterolithic structure,
-	description=
+    name=enterolithic structure,
+    description=
 }
 \newglossaryentry{varves}{
-	name=varves,
-	description=
+    name=varves,
+    description=
 }
 \newglossaryentry{permineralisation}{
-	name=permineralisation,
-	description=
+    name=permineralisation,
+    description=
 }
 \newglossaryentry{lahar}{
-	name=lahar,
-	description=
+    name=lahar,
+    description=
 }
 \newglossaryentry{loam}{
-	name=loam,
-	description=
+    name=loam,
+    description=
 }
 \newglossaryentry{actualism}{
-	name=actualism,
-	description=
+    name=actualism,
+    description=
 }
 \newglossaryentry{uniformitarianism}{
-	name=uniformitarianism,
-	description=
+    name=uniformitarianism,
+    description=
 }
 \newglossaryentry{slickenline}{
-	name=slickenline,
-	description=
+    name=slickenline,
+    description=
 }
 \newglossaryentry{unconformity}{
-	name=unconformity,
-	plural=unconformities,
-	description=
+    name=unconformity,
+    plural=unconformities,
+    description=
 }
 \newglossaryentry{angular unconformity}{
-	name=angular unconformity,
-	plural=angular unconformities,
-	parent=unconformity,
-	description=
+    name=angular unconformity,
+    plural=angular unconformities,
+    parent=unconformity,
+    description=
 }
 \newglossaryentry{disconformity}{
-	name=disconformity,
-	plural=disconformities,
-	parent=unconformity,
-	description=
+    name=disconformity,
+    plural=disconformities,
+    parent=unconformity,
+    description=
 }
 \newglossaryentry{paraconformity}{
-	name=paraconformity,
-	plural=paraconformities,
-	parent=unconformity,
-	description=
+    name=paraconformity,
+    plural=paraconformities,
+    parent=unconformity,
+    description=
 }
 \newglossaryentry{nonconformity}{
-	name=nonconformity,
-	plural=nonconformities,
-	parent=unconformity,
-	description=
+    name=nonconformity,
+    plural=nonconformities,
+    parent=unconformity,
+    description=
 }
 \newglossaryentry{faunal succession}{
-	name=faunal succession,
-	description=
+    name=faunal succession,
+    description=
 }
 \newglossaryentry{chemostratigraphy}{
-	name=chemostratigraphy,
-	description=
+    name=chemostratigraphy,
+    description=
 }
 \newglossaryentry{magnetostratigraphy}{
-	name=magnetostratigraphy,
-	description=
+    name=magnetostratigraphy,
+    description=
 }
 \newglossaryentry{mass wasting}{
-	name=mass wasting,
-	description=
+    name=mass wasting,
+    description=
 }
 \newglossaryentry{artesian well}{
-	name=artesian well,
-	description=
+    name=artesian well,
+    description=
 }
 \newglossaryentry{concretion}{
-	name=concretion,
-	description=
+    name=concretion,
+    description=
 }
 \newglossaryentry{geyser}{
-	name=geyser,
-	description=
+    name=geyser,
+    description=
 }
 \newglossaryentry{perched water table}{
-	name=perched water table,
-	description=
+    name=perched water table,
+    description=
+}
+\newglossaryentry{porosity}{
+    name=porosity,
+    description=
+}
+\newglossaryentry{primary porosity}{
+    name=primary porosity,
+    parent=porosity,
+    description=
+}
+\newglossaryentry{secondary porosity}{
+    name=secondary porosity,
+    plural=secondary porosities,
+    parent=porosity,
+    description=
 }
 \newglossaryentry{permeability}{
-	name=permeability,
-	description=
+    name=permeability,
+    description=
+}
+\newglossaryentry{primary permeability}{
+    name=primary permeability,
+    parent=permeability,
+    description=
+}
+\newglossaryentry{secondary permeability}{
+    name=secondary permeability,
+    plural=secondary permeabilities,
+    parent=permeability,
+    description=
 }
 \newglossaryentry{petrified wood}{
-	name=petrified wood,
-	description=
+    name=petrified wood,
+    description=
 }
 \newglossaryentry{sinkhole}{
-	name=sinkhole,
-	description=
+    name=sinkhole,
+    description=
 }
 \newglossaryentry{speleothem}{
-	name=speleothem,
-	description=
+    name=speleothem,
+    description=
 }
 \newglossaryentry{stalactite}{
-	name=stalactite,
-	description=
+    name=stalactite,
+    description=
 }
 \newglossaryentry{stalagmite}{
-	name=stalagmite,
-	description=
+    name=stalagmite,
+    description=
 }
 \newglossaryentry{aquitard}{
-	name=aquitard,
-	description=
+    name=aquitard,
+    description=
 }
 \newglossaryentry{solifluction}{
-	name=solifluction,
-	description=
+    name=solifluction,
+    description=
 }
 \newglossaryentry{relief}{
-	name=relief,
-	description=
+    name=relief,
+    description=
 }
 \newglossaryentry{drainage pattern}{
-	name=drainage pattern,
-	description=
+    name=drainage pattern,
+    description=
 }
 \newglossaryentry{dendritic pattern}{
-	name=dendritic pattern,
-	description=
+    name=dendritic pattern,
+    description=
 }
 \newglossaryentry{trellis pattern}{
-	name=trellis pattern,
-	description=
+    name=trellis pattern,
+    description=
 }
 \newglossaryentry{drainage basin}{
-	name=drainage basin,
-	description=
+    name=drainage basin,
+    description=
 }
 \newglossaryentry{tributary}{
-	name=tributary,
-	plural=tributaries,
-	description=
+    name=tributary,
+    plural=tributaries,
+    description=
 }
 \newglossaryentry{divide}{
-	name=divide,
-	description=
+    name=divide,
+    description=
 }
 \newglossaryentry{sheetwash}{
-	name=sheetwash,
-	description=
+    name=sheetwash,
+    description=
 }
 \newglossaryentry{gaining stream}{
-	name=gaining stream,
-	description=
+    name=gaining stream,
+    description=
 }
 \newglossaryentry{losing stream}{
-	name=losing stream,
-	description=
+    name=losing stream,
+    description=
 }
 \newglossaryentry{placer deposit}{
-	name=placer deposit,
-	description=
+    name=placer deposit,
+    description=
 }
 \newglossaryentry{point bar}{
-	name=point bar,
-	description=
+    name=point bar,
+    description=
 }
 \newglossaryentry{meander cutoff}{
-	name=meander cutoff,
-	description=
+    name=meander cutoff,
+    description=
 }
 \newglossaryentry{hydraulic action}{
-	name=hydraulic action,
-	description=
+    name=hydraulic action,
+    description=
 }
 \newglossaryentry{pothole}{
-	name=pothole,
-	description=
+    name=pothole,
+    description=
 }
 \newglossaryentry{traction}{
-	name=traction,
-	description=
+    name=traction,
+    description=
 }
 \newglossaryentry{saltation}{
-	name=saltation,
-	description=
+    name=saltation,
+    description=
 }
 \newglossaryentry{talus}{
-	name=talus,
-	description=
+    name=talus,
+    description=
 }
 \newglossaryentry{Alpine glacier}{
-	name=Alpine glacier,
-	description=
+    name=Alpine glacier,
+    description=
 }
 \newglossaryentry{continental glacier}{
-	name=continental glacier,
-	description=
+    name=continental glacier,
+    description=
 }
 \newglossaryentry{firn}{
-	name=firn,
-	description=
+    name=firn,
+    description=
 }
 \newglossaryentry{ablation}{
-	name=ablation,
-	description=
+    name=ablation,
+    description=
 }
 \newglossaryentry{terminus}{
-	name=terminus,
-	description=
+    name=terminus,
+    description=
 }
 \newglossaryentry{crevasse}{
-	name=crevasse,
-	description=
+    name=crevasse,
+    description=
 }
 \newglossaryentry{hanging valley}{
-	name=hanging valley,
-	description=
+    name=hanging valley,
+    description=
 }
 \newglossaryentry{truncated spur}{
-	name=truncated spur,
-	description=
+    name=truncated spur,
+    description=
 }
 \newglossaryentry{tarn}{
-	name=tarn,
-	description=
+    name=tarn,
+    description=
 }
 \newglossaryentry{horn}{
-	name=horn,
-	description=
+    name=horn,
+    description=
 }
 \newglossaryentry{arêtes}{
-	name=arêtes,
-	description=
+    name=arêtes,
+    description=
 }
 \newglossaryentry{erratic}{
-	name=erratic,
-	description=
+    name=erratic,
+    description=
 }
 \newglossaryentry{ground moraine}{
-	name=ground moraine,
-	description=
+    name=ground moraine,
+    description=
 }
 \newglossaryentry{esker}{
-	name=esker,
-	description=
+    name=esker,
+    description=
 }
 \newglossaryentry{kettle}{
-	name=kettle,
-	description=
+    name=kettle,
+    description=
 }
 \newglossaryentry{kame}{
-	name=kame,
-	description=
+    name=kame,
+    description=
 }
 \newglossaryentry{pluvial lake}{
-	name=pluvial lake,
-	description=
+    name=pluvial lake,
+    description=
 }
 \newglossaryentry{fjord}{
-	name=fjord,
-	description=
+    name=fjord,
+    description=
 }
 \newglossaryentry{estuary}{
-	name=estuary,
-	plural=estuaries,
-	description=
+    name=estuary,
+    plural=estuaries,
+    description=
 }
 \newglossaryentry{hypocentre}{
-	name=hypocentre,
-	description=
+    name=hypocentre,
+    description=
 }
 \newglossaryentry{birefringence}{
-	name=birefringence,
-	description=
+    name=birefringence,
+    description=
 }
 \newglossaryentry{polarised light}{
-	name=polarised light,
-	description=
+    name=polarised light,
+    description=
 }
 \newglossaryentry{silicate}{
-	name=silicate,
-	description=
+    name=silicate,
+    description=
 }
 \newglossaryentry{tectosilicate}{
-	name=tectosilicate,
-	parent={silicate},
-	description=
+    name=tectosilicate,
+    parent={silicate},
+    description=
 }
 \newglossaryentry{phyllosilicate}{
-	name=phyllosilicate,
-	parent={silicate},
-	description=
+    name=phyllosilicate,
+    parent={silicate},
+    description=
 }
 \newglossaryentry{inosilicate}{
-	name=inosilicate,
-	parent={silicate},
-	description=
+    name=inosilicate,
+    parent={silicate},
+    description=
 }
 \newglossaryentry{cyclosilicate}{
-	name=cyclosilicate,
-	parent={silicate},
-	description=
+    name=cyclosilicate,
+    parent={silicate},
+    description=
 }
 \newglossaryentry{nesosilicate}{
-	name=nesosilicate,
-	parent={silicate},
-	description=
+    name=nesosilicate,
+    parent={silicate},
+    description=
 }
 \newglossaryentry{sorosilicate}{
-	name=sorosilicate,
-	parent={silicate},
-	description=
+    name=sorosilicate,
+    parent={silicate},
+    description=
 }
 \newglossaryentry{framework silicate}{
-	name=framework silicate,
-	parent={silicate},
-	description=
+    name=framework silicate,
+    parent={silicate},
+    description=
 }
 \newglossaryentry{sheet silicate}{
-	name=sheet silicate,
-	parent={silicate},
-	description=
+    name=sheet silicate,
+    parent={silicate},
+    description=
 }
 \newglossaryentry{chain silicate}{
-	name=chain silicate,
-	parent={silicate},
-	description=
+    name=chain silicate,
+    parent={silicate},
+    description=
 }
 \newglossaryentry{ring silicate}{
-	name=ring silicate,
-	parent={silicate},
-	description=
+    name=ring silicate,
+    parent={silicate},
+    description=
 }
 \newglossaryentry{orthosilicate}{
-	name=orthosilicate,
-	parent={silicate},
-	description=
+    name=orthosilicate,
+    parent={silicate},
+    description=
 }
 \newglossaryentry{eutectic}{
-	name=eutectic,
-	description=
+    name=eutectic,
+    description=
 }
 \newglossaryentry{ophiolite}{
-	name=ophiolite,
-	description=
+    name=ophiolite,
+    description=
 }
 \newglossaryentry{tholeiitic magma}{
-	name=tholeiitic magma,
-	description=,
-	user1=tholeiitic,
+    name=tholeiitic magma,
+    description=,
+    user1=tholeiitic,
 }
 \newglossaryentry{alkaline magma}{
-	name=alkaline magma,
-	description=,
-	user1=alkaline,
+    name=alkaline magma,
+    description=,
+    user1=alkaline,
 }
 \newglossaryentry{subalkaline magma}{
-	name=subalkaline magma,
-	parent={alkaline magma},
-	description=,
-	user1=subalkaline,
+    name=subalkaline magma,
+    parent={alkaline magma},
+    description=,
+    user1=subalkaline,
 }
 \newglossaryentry{calc-alkaline magma}{
-	name=calc-alkaline magma,
-	parent={alkaline magma},
-	description=,
-	user1=calc-alkaline,
+    name=calc-alkaline magma,
+    parent={alkaline magma},
+    description=,
+    user1=calc-alkaline,
 }
 \newglossaryentry{concordia diagram}{
-	name=concordia diagram,
-	description=
+    name=concordia diagram,
+    description=
 }
 \newglossaryentry{cumulus}{
-	name=cumulus,
-	description=
+    name=cumulus,
+    description=
 }
 \newglossaryentry{intercumulus}{
-	name=intercumulus,
-	parent={cumulus},
-	description=
+    name=intercumulus,
+    parent={cumulus},
+    description=
 }
 \newglossaryentry{post-cumulus}{
-	name=post-cumulus,
-	parent={cumulus},
-	description=
+    name=post-cumulus,
+    parent={cumulus},
+    description=
 }
 \newglossaryentry{cumulate}{
-	name=cumulate,
-	description=
+    name=cumulate,
+    description=
 }
 \newglossaryentry{orthocumulate}{
-	name=orthocumulate,
-	parent={cumulate},
-	description=
+    name=orthocumulate,
+    parent={cumulate},
+    description=
 }
 \newglossaryentry{mesocumulate}{
-	name=mesocumulate,
-	parent={cumulate},
-	description=
+    name=mesocumulate,
+    parent={cumulate},
+    description=
 }
 \newglossaryentry{adcumulate}{
-	name=adcumulate,
-	parent={cumulate},
-	description=
+    name=adcumulate,
+    parent={cumulate},
+    description=
 }
 \newglossaryentry{lopolith}{
-	name=lopolith,
-	description=
+    name=lopolith,
+    description=
 }
 \newglossaryentry{phenocryst}{
-	name=phenocryst,
-	description=
+    name=phenocryst,
+    description=
 }
 
 % Igneous textures
 \newglossaryentry{texture}{
-	name=texture,
-	description=
+    name=texture,
+    description=
 }
 \newglossaryentry{glassy texture}{
-	name=glassy texture,
-	parent={texture},
-	description=
+    name=glassy texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{phaneritic texture}{
-	name=phaneritic texture,
-	parent={texture},
-	description=
+    name=phaneritic texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{aphanitic texture}{
-	name=aphanitic texture,
-	parent={texture},
-	description=
+    name=aphanitic texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{spinifex texture}{
-	name=spinifex texture,
-	parent={texture},
-	description=
+    name=spinifex texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{porphyritic texture}{
-	name=porphyritic texture,
-	parent={texture},
-	description=
+    name=porphyritic texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{glommeroporphyritic texture}{
-	name=glommeroporphyritic texture,
-	parent={porphyritic texture},
-	description=
+    name=glommeroporphyritic texture,
+    parent={porphyritic texture},
+    description=
 }
 \newglossaryentry{aphyric texture}{
-	name=aphyric texture,
-	parent={texture},
-	description=
+    name=aphyric texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{vesicular texture}{
-	name=vesicular texture,
-	parent={texture},
-	description=
+    name=vesicular texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{amygdular texture}{
-	name=amygdular texture,
-	parent={texture},
-	description=
+    name=amygdular texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{amygdule}{
-	name=amygdule,
-	description=
+    name=amygdule,
+    description=
 }
 \newglossaryentry{pumiceous texture}{
-	name=pumiceous texture,
-	parent={texture},
-	description=
+    name=pumiceous texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{scoriaceous texture}{
-	name=scoriaceous texture,
-	parent={texture},
-	description=
+    name=scoriaceous texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{trachytic texture}{
-	name=trachytic texture,
-	parent={texture},
-	description=
+    name=trachytic texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{spherulitic texture}{
-	name=spherulitic texture,
-	parent={texture},
-	description=
+    name=spherulitic texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{ocellar texture}{
-	name=ocellar texture,
-	parent={texture},
-	description=
+    name=ocellar texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{ocelli}{
-	name=ocelli,
-	description=
+    name=ocelli,
+    description=
 }
 \newglossaryentry{graphic texture}{
-	name=graphic texture,
-	parent={texture},
-	description=
+    name=graphic texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{equigranular texture}{
-	name=equigranular texture,
-	parent={texture},
-	description=
+    name=equigranular texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{inequigranular texture}{
-	name=inequigranular texture,
-	parent={texture},
-	description=
+    name=inequigranular texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{poikilitic texture}{
-	name=poikilitic texture,
-	parent={texture},
-	description=
+    name=poikilitic texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{subpoikilitic texture}{
-	name=subpoikilitic texture,
-	parent={texture},
-	description=
+    name=subpoikilitic texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{ophitic texture}{
-	name=ophitic texture,
-	parent={texture},
-	description=
+    name=ophitic texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{subpophitic texture}{
-	name=subpophitic texture,
-	parent={texture},
-	description=
+    name=subpophitic texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{intergranular texture}{
-	name=intergranular texture,
-	parent={texture},
-	description=
+    name=intergranular texture,
+    parent={texture},
+    description=
 }
 \newglossaryentry{intersertal texture}{
-	name=intersertal texture,
-	parent={texture},
-	description=
+    name=intersertal texture,
+    parent={texture},
+    description=
 }
 
-	
-	
+\newglossaryentry{turbidite}{
+    name=turbidite,
+    description=
+}
+\newglossaryentry{turbidity current}{
+    name=turbidity current,
+    description=
+}
+\newglossaryentry{ooid}{
+    name=ooid,
+    description=
+}
+\newglossaryentry{pisoid}{
+    name=pisoid,
+    description=
+}
+\newglossaryentry{peloid}{
+    name=peloid,
+    description=
+}
+
+\newglossaryentry{geothermal gradient}{
+    name=geothermal gradient,
+    description=
+}
+
+% Salt tectonics
+\newglossaryentry{weld}{
+    name=weld,
+    description=
+}
+\newglossaryentry{halokinetic sequence}{
+    name=halokinetic sequence,
+    description=
+}
+
 \newacronym[description={},]{BIF}{BIF}{banded iron formation}
 \newacronym[description={},]{CN}{CN}{coordination number}
 \newacronym[description={}, plural={coordination polyhedra}]{CP}{CP}{coordination polyhedron}
 \newacronym[description={},]{CSD}{CSD}{crystal size distribution}
 \newacronym[description={},]{CTS}{CTS}{climbing translatent surface}
-\newacronym[description={},]{ENSO}{ENSO}{El Ni\~no Southern Oscillation}
 \newacronym[description={},]{FM}{FM}{forward modelling}
 \newacronym[description={},]{LAB}{LAB}{lithosphere-asthenosphere boundary}
 \newacronym[description={},]{GIA}{GIA}{glacial isostatic adjustment}
@@ -729,12 +787,16 @@
 \newacronym[description={},]{VEI}{VEI}{vlocanic explosivity index}
 \newacronym[description={},]{GEL}{GEL}{global equivalent layer}
 
+% Sed strat
+\newacronym[description={},]{MTC}{MTC}{mass transport complex}
+
 % Locations and features
 \newacronym[description={},]{EPR}{EPR}{East Pacific Rise}
 \newacronym[description={},]{MAR}{MAR}{Mid-Atlantic Ridge}
-
-% Remote sensing
-\newacronym[description={},]{SLR}{SLR}{satellite laser ranging}
+\newacronym[description={},]{AIS}{AIS}{Antarctic Ice Sheet}
+\newacronym[description={},]{EAIS}{EAIS}{East Antarctic Ice Sheet}
+\newacronym[description={},]{WAIS}{WAIS}{West Antarctic Ice Sheet}
+\newacronym[description={},]{GIS}{GIS}{Greenland Ice Sheet}
 
 % Datasets
 \newacronym[description={},]{GSHHG}{GSHHG}{Global Self-consistent, Hierarchical, High-resolution Geography Database}

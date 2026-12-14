@@ -46,6 +46,7 @@
 \@subjects@activefalse
 \DeclareOption{geos}{\@subjects@activetrue\PassOptionsToPackage{geos}{subjects}}
 \DeclareOption{atmo}{\@subjects@activetrue\PassOptionsToPackage{atmo}{subjects}}
+\DeclareOption{ocean}{\@subjects@activetrue\PassOptionsToPackage{ocean}{subjects}}
 \DeclareOption{ptys}{\@subjects@activetrue\PassOptionsToPackage{ptys}{subjects}}
 \DeclareOption{math}{\@subjects@activetrue\PassOptionsToPackage{math}{subjects}}
 \DeclareOption{phys}{\@subjects@activetrue\PassOptionsToPackage{phys}{subjects}}

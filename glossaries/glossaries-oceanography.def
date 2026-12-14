@@ -2,12 +2,38 @@
 \ProvidesFile{glossaries-oceanography.def}[2024/01/23]
 
 \RequirePackage{glossaries-extra}
-\makeglossaries
+\makeglossaries%
+
+\newglossaryentry{Gulf Stream}{
+    name=Gulf Current,
+    description=
+}
+\newglossaryentry{Loop Current}{
+    name=Loop Current,
+    description=
+}
 
 \newacronym[description={},]{OA}{OA}{ocean acidification}
-% \newacronym[description={},]{MSL}{MSL}{mean sea level}
 \newacronym[description={},]{GMSL}{GMSL}{global mean sea level}
 \newacronym[description={},]{GMOM}{GMOM}{global mean ocean mass}
 \newacronym[description={},]{GMAM}{GMAM}{global mean atmospheric mass}
 \newacronym[description={},]{SSH}{SSH}{sea surface height}
+\newacronym[description={},]{SST}{SST}{sea surface temperature}
 \newacronym[description={},]{SLB}{SLB}{sea level budget}
+\newacronym[description={},]{NADW}{NADW}{North Atlantic Deep Water}
+\newacronym[description={},]{AAIW}{AAIW}{Antarctic Intermediate Water}
+\newacronym[description={},]{AABW}{AABW}{Antarctic Bottom Water}
+\newacronym[description={},]{ACC}{ACC}{Antarctic Circumpolar Current}
+\newacronym[description={},]{CCS}{CCS}{California Current System}
+\newacronym[description={},]{NEC}{NEC}{North Equatorial Current}
+\newacronym[description={},]{SEC}{SEC}{South Equatorial Current}
+\newacronym[description={},]{NECC}{NECC}{North Equatorial Countercurrent}
+\newacronym[description={},]{EUC}{EUC}{Equatorial Undercurrent}
+\newacronym[description={},]{AMOC}{AMOC}{Atlantic Meridional Overturning Circulation}
+\newacronym[description={},]{ENSO}{ENSO}{El Ni\~no-Southern Oscillation}
+\newacronym[description={},]{CPacific}{CP}{central Pacific}
+\newacronym[description={},]{EPacific}{EP}{eastern Pacific}
+\newacronym[description={},]{PDO}{PDO}{Pacific Decadal Oscillation}
+\newacronym[description={},]{AMV}{AMV}{Atlantic Multidecadal Variability}
+\newacronym[description={},]{AMM}{AMM}{Atlantic Meridional Mode}
+\newacronym[description={},]{NAO}{NAO}{North Atlantic Oscillation}

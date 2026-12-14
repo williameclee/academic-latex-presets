@@ -1,27 +1,25 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesFile{glossaries-planetaryscience.def}[2024/02/20]
 
-
 \RequirePackage{glossaries-extra}
 \makeglossaries%
 
 \newglossaryentry{chondrite}{
-	name=chondrite,
-	description=
+    name=chondrite,
+    description=
 }
 \newglossaryentry{chondrule}{
-	name=chondrule,
-	description=
+    name=chondrule,
+    description=
 }
 \newglossaryentry{meteorite}{
-	name=meteorite,
-	description=
+    name=meteorite,
+    description=
 }
 \newglossaryentry{cryovolcanism}{
-	name=cryovolcanism,
-	description=
+    name=cryovolcanism,
+    description=
 }
-
 
 \newacronym[description={},]{CDOD}{CDOD}{column dust optical depth}
 \newacronym[description={},]{GDS}{GDS}{global dust storm}
@@ -31,6 +29,9 @@
 \newacronym[description={},]{MGCM}{MGCM}{Mars general circulation model}
 \newacronym[description={},]{PPO}{PPO}{planetary period oscillation}
 \newacronym[description={},]{RDS}{RDS}{regional dust storm}
+\newacronym[description={},]{NEO}{NEO}{near-Earth object}
+\newacronym[description={},]{NEA}{NEA}{near-Earth asteroid}
+\newacronym[description={},]{NEC}{NEC}{near-Earth comet}
 
 % Missions and instruments
 \newacronym[description={},]{ALMA}{ALMA}{Atacama Large Millimeter/submillimeter Array}
@@ -53,7 +54,7 @@
 
 \newacronym[description={},]{XRD}{XRD}{X-ray diffraction}
 \newacronym[description={},]{ICPMS}{ICP-MS}{inductively coupled plasma mass spectrometry}
-\newacronym[description={},]{LAICPMS}{LA-ICP-MS}{laser ablation--inductively coupled plasma mass spectrometry}
+\newacronym[description={},]{LAICPMS}{LA-ICP-MS}{laser ablation-inductively coupled plasma mass spectrometry}
 \newacronym[description={},]{LCMS}{LC-MS}{liquid chromatography mass spectrometry}
 \newacronym[description={},]{INAA}{INAA}{instrumental neutron activation analysis}
 \newacronym[description={},]{EPMA}{EMPA}{electron probe microanalysis}

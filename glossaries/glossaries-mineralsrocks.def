@@ -1,485 +1,481 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesFile{glossaries-mineralsrocks.def}[2024/02/20]
 
-
 \RequirePackage[version=3]{mhchem}
-\RequirePackage{glossaries-extra}
+% \RequirePackage{glossaries-extra}
 \makeglossaries
 
 % Mineral groups
 \newglossaryentry{amphibole}{
-	name=amphibole,
-	category={mineral},
-	description=
+    name=amphibole,
+    category={mineral},
+    description=
 }
 \newglossaryentry{feldspar}{
-	name=feldspar,
-	category={mineral},
-	description=
+    name=feldspar,
+    category={mineral},
+    description=
 }
 \newglossaryentry{alkali feldspar}{
-	name=alkali feldspar,
-	user1={\ce{KAlSi3O8 - NaAlSi3O8}},
-	parent={feldspar},
-	category={mineral},
-	description=
+    name=alkali feldspar,
+    user1={\ce{KAlSi3O8 - NaAlSi3O8}},
+    parent={feldspar},
+    category={mineral},
+    description=
 }
 \newglossaryentry{garnet}{
-	name=garnet,
-	category={mineral},
-	description=
+    name=garnet,
+    category={mineral},
+    description=
 }
 \newglossaryentry{mica}{
-	name=mica,
-	category={mineral},
-	description=
+    name=mica,
+    category={mineral},
+    description=
 }
 \newglossaryentry{plagioclase}{
-	name=plagioclase,
-	user1={\ce{NaAlSi3O8 - CaAl2Si2O8}},
-	category={mineral},
-	description=
+    name=plagioclase,
+    user1={\ce{NaAlSi3O8 - CaAl2Si2O8}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{pyroxene}{
-	name=pyroxene,
-	category={mineral},
-	description=
+    name=pyroxene,
+    category={mineral},
+    description=
 }
-
 
 % Minerals
 \newglossaryentry{albite}{
-	name=albite,
-	symbol={Ab},
-	user1={\ce{NaAlSi3O8}},
-	category={mineral},
-	description=
+    name=albite,
+    symbol={Ab},
+    user1={\ce{NaAlSi3O8}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{andesine}{
-	name=andesine,
-	category={mineral},
-	description=
+    name=andesine,
+    category={mineral},
+    description=
 }
 \newglossaryentry{anhydrite}{
-	name=anhydrite,
-	user1={\ce{CaSO4}},
-	category={mineral},
-	description=
+    name=anhydrite,
+    user1={\ce{CaSO4}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{anorthite}{
-	name=anorthite,
-	symbol={An},
-	user1={\ce{CaAl2Si2O8}},
-	category={mineral},
-	description=
+    name=anorthite,
+    symbol={An},
+    user1={\ce{CaAl2Si2O8}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{apatite}{
-	name=apatite,
-	user1={\ce{Ca5(PO4)3(F \text{,} Cl \text{,} OH)}},
-	category={mineral},
-	description=
+    name=apatite,
+    user1={\ce{Ca5(PO4)3(F \text{,} Cl \text{,} OH)}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{aragonite}{
-	name=aragonite,
-	user1={\ce{CaCO3}},
-	category={mineral},
-	description=
+    name=aragonite,
+    user1={\ce{CaCO3}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{augite}{
-	name=augite,
-	category={mineral},
-	description=
+    name=augite,
+    category={mineral},
+    description=
 }
 \newglossaryentry{barite}{
-	name=barite,
-	user1={\ce{BaSO4}},
-	category={mineral},
-	description=
+    name=barite,
+    user1={\ce{BaSO4}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{beryl}{
-	name=beryl,
-	category={mineral},
-	description=
+    name=beryl,
+    category={mineral},
+    description=
 }
 \newglossaryentry{biotite}{
-	name=biotite,
-	category={mineral},
-	description=
+    name=biotite,
+    category={mineral},
+    description=
 }
 \newglossaryentry{bornite}{
-	name=bornite,
-	user1={\ce{Cu5FeS4}},
-	category={mineral},
-	description=
+    name=bornite,
+    user1={\ce{Cu5FeS4}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{bytownite}{
-	name=bytownite,
-	category={mineral},
-	description=
+    name=bytownite,
+    category={mineral},
+    description=
 }
 \newglossaryentry{calcite}{
-	name=calcite,
-	user1={\ce{CaCO3}},
-	category={mineral},
-	description=
+    name=calcite,
+    user1={\ce{CaCO3}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{celestine}{
-	name=celestine,
-	category={mineral},
-	description=
+    name=celestine,
+    category={mineral},
+    description=
 }
 \newglossaryentry{chalcopyrite}{
-	name=chalcopyrite,
-	user1={\ce{CuFeS2}},
-	category={mineral},
-	description=
+    name=chalcopyrite,
+    user1={\ce{CuFeS2}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{chert}{
-	name=chert,
-	user1={\ce{SiO2}},
-	category={mineral},
-	description=
+    name=chert,
+    user1={\ce{SiO2}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{chlorite}{
-	name=chlorite,
-	category={mineral},
-	description=
+    name=chlorite,
+    category={mineral},
+    description=
 }
 \newglossaryentry{cinnabar}{
-	name=cinnabar,
-	user1={\ce{HgS}},
-	category={mineral},
-	description=
+    name=cinnabar,
+    user1={\ce{HgS}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{corundum}{
-	name=corundum,
-	user1={\ce{Al2O3}},
-	category={mineral},
-	description=
+    name=corundum,
+    user1={\ce{Al2O3}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{diamond}{
-	name=diamond,
-	user1={\ce{C}},
-	category={mineral},
-	description=
+    name=diamond,
+    user1={\ce{C}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{diopside}{
-	name=diopside,
-	symbol={Di},
-	user1={\ce{CaMgSi2O6}},
-	category={mineral},
-	description=
+    name=diopside,
+    symbol={Di},
+    user1={\ce{CaMgSi2O6}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{dolomite}{
-	name=dolomite,
-	category={mineral},
-	description=
+    name=dolomite,
+    category={mineral},
+    description=
 }
 \newglossaryentry{enargite}{
-	name=enargite,
-	user1={\ce{Cu3AsS4}},
-	category={mineral},
-	description=
+    name=enargite,
+    user1={\ce{Cu3AsS4}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{enstatite}{
-	name=enstatite,
-	user1={\ce{MgSiO3}},
-	category={mineral},
-	description=
+    name=enstatite,
+    user1={\ce{MgSiO3}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{epidote}{
-	name=epidote,
-	category={mineral},
-	description=
+    name=epidote,
+    category={mineral},
+    description=
 }
 \newglossaryentry{ferrosilite}{
-	name=ferrosilite,
-	user1={\ce{FeSiO3}},
-	category={mineral},
-	description=
+    name=ferrosilite,
+    user1={\ce{FeSiO3}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{fluorite}{
-	name=fluorite,
-	user1={\ce{CaF2}},
-	category={mineral},
-	description=
+    name=fluorite,
+    user1={\ce{CaF2}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{fulgurite}{
-	name=fulgurite,
-	category={mineral},
-	description=
+    name=fulgurite,
+    category={mineral},
+    description=
 }
 \newglossaryentry{galena}{
-	name=galena,
-	user1={\ce{PbS}},
-	category={mineral},
-	description=
+    name=galena,
+    user1={\ce{PbS}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{goethite}{
-	name=goethite,
-	user1={\ce{FeO(OH)}},
-	category={mineral},
-	description=
+    name=goethite,
+    user1={\ce{FeO(OH)}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{gypsum}{
-	name=gypsum,
-	user1={\ce{CaSO4 . 2 H2O}},
-	category={mineral},
-	description=
+    name=gypsum,
+    user1={\ce{CaSO4 . 2 H2O}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{halite}{
-	name=halite,
-	user1={\ce{NaCl}},
-	category={mineral},
-	description=
+    name=halite,
+    user1={\ce{NaCl}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{hematite}{
-	name=hematite,
-	user1={\ce{Fe2O3}},
-	category={mineral},
-	description=
+    name=hematite,
+    user1={\ce{Fe2O3}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{hornblende}{
-	name=hornblende,
-	category={mineral},
-	description=
+    name=hornblende,
+    category={mineral},
+    description=
 }
 \newglossaryentry{labradorite}{
-	name=labradorite,
-	category={mineral},
-	description=
+    name=labradorite,
+    category={mineral},
+    description=
 }
 \newglossaryentry{magnetite}{
-	name=magnetite,
-	user1={\ce{Fe3O4}},
-	category={mineral},
-	description=
+    name=magnetite,
+    user1={\ce{Fe3O4}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{malachite}{
-	name=malachite,
-	category={mineral},
-	description=
+    name=malachite,
+    category={mineral},
+    description=
 }
 \newglossaryentry{microcline}{
-	name=microcline,
-	category={mineral},
-	description=
+    name=microcline,
+    category={mineral},
+    description=
 }
 \newglossaryentry{molybdenite}{
-	name=molybdenite,
-	user1={\ce{MoS2}},
-	category={mineral},
-	description=
+    name=molybdenite,
+    user1={\ce{MoS2}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{muscovite}{
-	name=muscovite,
-	category={mineral},
-	description=
+    name=muscovite,
+    category={mineral},
+    description=
 }
 \newglossaryentry{nepheline}{
-	name=nepheline,
-	user1={\ce{(Na \text{,} K)AlSiO4}},
-	category={mineral},
-	description=
+    name=nepheline,
+    user1={\ce{(Na \text{,} K)AlSiO4}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{oligoclase}{
-	name=oligoclase,
-	category={mineral},
-	description=
+    name=oligoclase,
+    category={mineral},
+    description=
 }
 \newglossaryentry{olivine}{
-	name=olivine,
-	user1={\ce{(Mg \text{,} Fe)2SiO4}},
-	category={mineral},
-	description=
+    name=olivine,
+    user1={\ce{(Mg \text{,} Fe)2SiO4}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{forsterite}{
-	name=forsterite,
-	symbol={Fo},
-	user1={\ce{Mg2SiO4}},
-	category={mineral},
-	description=
+    name=forsterite,
+    symbol={Fo},
+    user1={\ce{Mg2SiO4}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{fayalite}{
-	name=fayalite,
-	symbol={Fa},
-	user1={\ce{Fe2SiO4}},
-	category={mineral},
-	description=
+    name=fayalite,
+    symbol={Fa},
+    user1={\ce{Fe2SiO4}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{opal}{
-	name=opal,
-	category={mineral},
-	description=
+    name=opal,
+    category={mineral},
+    description=
 }
 \newglossaryentry{orpiment}{
-	name=orpiment,
-	user1={\ce{As2S3}},
-	category={mineral},
-	description=
+    name=orpiment,
+    user1={\ce{As2S3}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{orthoclase}{
-	name=orthoclase,
-	user1={\ce{KAlSi3O8}},
-	category={mineral},
-	description=
+    name=orthoclase,
+    user1={\ce{KAlSi3O8}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{pyrite}{
-	name=pyrite,
-	user1={\ce{FeS2}},
-	category={mineral},
-	description=
+    name=pyrite,
+    user1={\ce{FeS2}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{pyrrhotite}{
-	name=pyrrhotite,
-	user1={\ce{FeS}},
-	category={mineral},
-	description=
+    name=pyrrhotite,
+    user1={\ce{FeS}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{quartz}{
-	name=quartz,
-	user1={\ce{SiO2}},
-	category={mineral},
-	description=
+    name=quartz,
+    user1={\ce{SiO2}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{realgar}{
-	name=realgar,
-	user1={\ce{AsS}},
-	category={mineral},
-	description=
+    name=realgar,
+    user1={\ce{AsS}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{sanidine}{
-	name=sanidine,
-	user1={\ce{KAlSi3O8}},
-	category={mineral},
-	description=
+    name=sanidine,
+    user1={\ce{KAlSi3O8}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{serpentine}{
-	name=serpentine,
-	category={mineral},
-	description=
+    name=serpentine,
+    category={mineral},
+    description=
 }
 \newglossaryentry{sphalerite}{
-	name=sphalerite,
-	user1={\ce{ZnS}},
-	category={mineral},
-	description=
+    name=sphalerite,
+    user1={\ce{ZnS}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{stibnite}{
-	name=stibnite,
-	user1={\ce{Sb2S3}},
-	category={mineral},
-	description=
+    name=stibnite,
+    user1={\ce{Sb2S3}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{stishovite}{
-	name=stishovite,
-	category={mineral},
-	description=
+    name=stishovite,
+    category={mineral},
+    description=
 }
 \newglossaryentry{talc}{
-	name=talc,
-	user1={\ce{Mg3SiO10(OH)2}},
-	category={mineral},
-	description=
+    name=talc,
+    user1={\ce{Mg3SiO10(OH)2}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{topaz}{
-	name=topaz,
-	user1={\ce{Al2SiO4(F \text{,} OH)2}},
-	category={mineral},
-	description=
+    name=topaz,
+    user1={\ce{Al2SiO4(F \text{,} OH)2}},
+    category={mineral},
+    description=
 }
 \newglossaryentry{tourmaline}{
-	name=tourmaline,
-	category={mineral},
-	description=
+    name=tourmaline,
+    category={mineral},
+    description=
 }
 \newglossaryentry{turquoise}{
-	name=turquoise,
-	category={mineral},
-	description=
+    name=turquoise,
+    category={mineral},
+    description=
 }
 \newglossaryentry{zircon}{
-	name=zircon,
-	category={mineral},
-	description=
+    name=zircon,
+    category={mineral},
+    description=
 }
 
 % Rocks
 % Igneous rocks
 \newglossaryentry{spilite}{
-	name=spilite,
-	category={rock},
-	description=
+    name=spilite,
+    category={rock},
+    description=
 }
 \newglossaryentry{tuff}{
-	name=tuff,
-	category={rock},
-	description=
+    name=tuff,
+    category={rock},
+    description=
 }
 \newglossaryentry{basalt}{
-	name=basalt,
-	category={rock},
-	description=,
-	user1={basaltic}
+    name=basalt,
+    category={rock},
+    description=,
+    user1={basaltic}
 }
 \newglossaryentry{tholeiite}{
-	name=tholeiite,
-	category={rock},
-	description=
+    name=tholeiite,
+    category={rock},
+    description=
 }
 \newglossaryentry{peridotite}{
-	name=peridotite,
-	category={rock},
-	description=
+    name=peridotite,
+    category={rock},
+    description=
 }
 \newglossaryentry{dunite}{
-	name=dunite,
-	category={rock},
-	description=
+    name=dunite,
+    category={rock},
+    description=
 }
 \newglossaryentry{harzburgite}{
-	name=harzburgite,
-	category={rock},
-	description=
+    name=harzburgite,
+    category={rock},
+    description=
 }
 \newglossaryentry{lherzolite}{
-	name=lherzolite,
-	category={rock},
-	description=
+    name=lherzolite,
+    category={rock},
+    description=
 }
 \newglossaryentry{gabbro}{
-	name=gabbro,
-	category={rock},
-	description=,
-	user1={gabbroic}
+    name=gabbro,
+    category={rock},
+    description=,
+    user1={gabbroic}
 }
 % Metamorphic rocks
 \newglossaryentry{novaculite}{
-	name=novaculite,
-	category={rock},
-	description=
+    name=novaculite,
+    category={rock},
+    description=
 }
 \newglossaryentry{tektite}{
-	name=tektite,
-	category={rock},
-	description=
+    name=tektite,
+    category={rock},
+    description=
 }
 \newglossaryentry{orthogneiss}{
-	name=orthogneiss,
-	category={rock},
-	description=
+    name=orthogneiss,
+    category={rock},
+    description=
 }
 \newglossaryentry{paragneiss}{
-	name=paragneiss,
-	category={rock},
-	description=
+    name=paragneiss,
+    category={rock},
+    description=
 }
 \newglossaryentry{eclogite}{
-	name=eclogite,
-	category={rock},
-	description=
+    name=eclogite,
+    category={rock},
+    description=
 }
-
-
 
 \newcommand{\mineral}[1]{\glsuseri{#1}}

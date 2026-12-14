@@ -1,0 +1,53 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesFile{glossaries-energygeoscience.def}[2026/05/09]
+
+\RequirePackage{glossaries-extra}
+\makeglossaries%
+
+\newglossaryentry{kerogen}{
+    name=kerogen,
+    description=
+}
+\newglossaryentry{biodegradation}{
+    name=biodegradation,
+    description=
+}
+\newglossaryentry{seal}{
+    name=seal,
+    description=
+}
+\newglossaryentry{seal capacity}{
+    name=seal capacity,
+    description=
+}
+\newglossaryentry{membrane seal capacity}{
+    name=membrane seal capacity,
+    parent=seal capacity,
+    description=
+}
+\newglossaryentry{hydraulic seal capacity}{
+    name=hydraulic seal capacity,
+    parent=seal capacity,
+    description=
+}
+
+\newacronym[description={},]{TOC}{TOC}{total organic carbon}
+
+\newacronym[description={},]{SGR}{SGR}{shale gouge ratio}
+\newacronym[description={},]{SP}{SP}{spontaneous potential}
+\newacronym[description={},]{NMR}{NMR}{nuclear magnetic resonance}
+
+\newacronym[description={},]{LNG}{LNG}{liquefied natural gas}
+\newacronym[description={},]{API}{API}{American Petroleum Institute}
+\newglossaryentry{API gravity}{
+    name=API gravity,
+    parent=API,
+    description=
+}
+
+% Energy geosciences and resources
+\newacronym[description={},]{DAC}{DAC}{direct air capture}
+\newacronym[description={},]{EOR}{EOR}{enhanced oil recovery}
+\newacronym[description={},]{EGS}{EGS}{enhanced geothermal system}
+\newacronym[description={},]{CCS}{CCS}{carbon capture and storage}
+\newacronym[description={},]{CCUS}{CCUS}{carbon capture, utilisation, and storage}

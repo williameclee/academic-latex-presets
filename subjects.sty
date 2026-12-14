@@ -58,11 +58,14 @@
 
 \ProcessOptions\relax
 
-\RequirePackage[toc, style=index, nogroupskip, nopostdot, automake]{glossaries}
-\setacronymstyle{long-short-desc}
-\RequirePackage{glossary-mcols}
-\renewcommand{\glsmcols}{2}
-\setglossarystyle{mcolindex}
+\PassOptionsToPackage{toc, style=index, nogroupskip, nopostdot, automake}{glossaries-extra}
+\RequirePackage{glossaries-extra}
+% \RequirePackage{glossaries}
+\setabbreviationstyle[acronym]{long-short-desc}
+\GlsXtrEnableEntryCounting{acronym}{1}
+% \RequirePackage{glossary-mcols}
+% \renewcommand{\glsmcols}{2}
+% \setglossarystyle{mcolindex}
 
 \if@subject@mathematics
 	\input{glossaries-mathematics.def}
@@ -81,6 +84,9 @@
 \if@subject@geosciences
 	\input{variables-geosciences.def}
 	\input{glossaries-geosciences.def}
+	\input{glossaries-geophysics.def}
+	\input{glossaries-structuralgeology.def}
+	\input{glossaries-energygeoscience.def}
 	\input{glossaries-mineralsrocks.def}
 \fi
 \if@subject@oceanography

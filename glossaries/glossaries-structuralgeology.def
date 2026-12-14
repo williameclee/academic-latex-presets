@@ -1,0 +1,14 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesFile{glossaries-structuralgeology.def}[2026/05/09]
+
+\RequirePackage{glossaries-extra}
+\makeglossaries%
+
+\newglossaryentry{syncline}{
+    name=syncline,
+    description=
+}
+\newglossaryentry{anticline}{
+    name=anticline,
+    description=
+}
